@@ -29,14 +29,13 @@ export default function CaseDetailView({ caseData }: { caseData: Case }) {
     <>
       {/* ===== Header bar (dark navy) ===== */}
       <div className="bg-slate-800 text-white rounded-t-lg">
-        {/* Top row: title + metadata badges */}
-        <div className="flex flex-col md:flex-row md:items-start gap-4 p-5 pb-3">
-          {/* Left: title */}
-          <h1 className="text-xl md:text-2xl font-bold flex-1 leading-snug">
+        {/* Title, then metadata badges below (badges wrap) */}
+        <div className="flex flex-col gap-3 p-5 pb-3">
+          <h1 className="text-xl md:text-2xl font-bold leading-snug">
             {caseData.title}
           </h1>
-          {/* Right: metadata badges */}
-          <div className="flex flex-wrap gap-2 shrink-0">
+          {/* Metadata badges */}
+          <div className="flex flex-wrap gap-2">
             {caseData.review_status && (
               <span
                 className={`rounded-full px-3 py-0.5 text-xs font-medium ${
