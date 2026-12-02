@@ -22,6 +22,7 @@ export type TechnologyCategory =
 // Review status
 export type ReviewStatus =
   | "ai_generated"
+  | "ai_reviewed"
   | "human_reviewed"
   | "flagged"
   | "under_review";

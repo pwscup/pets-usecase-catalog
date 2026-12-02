@@ -25,7 +25,7 @@
 | `related_case_tag` | 文字列 | | 事例集のとき、そこから取り込んだ事例に付けたタグ |
 | `import_status` | 選択肢 | | 事例集からの取り込み状況（下の表）。**利用者の画面には出さない** |
 | `import_note` | 文字列 | | 取り込みの経緯（Issue・PR 番号、未着手の理由など）。**利用者の画面には出さない** |
-| `review_status` | 選択肢 | ○ | 事例と同じ4種類（`ai_generated`・`under_review`・`human_reviewed`・`flagged`） |
+| `review_status` | 選択肢 | ○ | 事例と同じ5種類（`ai_generated`・`ai_reviewed`・`under_review`・`human_reviewed`・`flagged`） |
 | `note` | 文字列 | | 何を確かめたか。本文を読めなかったら、そう書く |
 | `created_at` / `updated_at` | 文字列 | ○ | ISO 8601 の日時（例：`2026-11-22T06:00:00.000Z`） |
 

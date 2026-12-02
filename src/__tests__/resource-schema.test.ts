@@ -61,6 +61,10 @@ describe('resourceSchema', () => {
     expect(resourceSchema.safeParse({ ...valid, ...patch }).success).toBe(false)
   })
 
+  it('review_status に ai_reviewed を受け付ける', () => {
+    expect(resourceSchema.safeParse({ ...valid, review_status: 'ai_reviewed' }).success).toBe(true)
+  })
+
   it('定義にない項目（打ち間違い）を弾く', () => {
     expect(resourceSchema.safeParse({ ...valid, descripton: 'typo' }).success).toBe(false)
   })
