@@ -82,15 +82,28 @@ describe('CaseEditPage', () => {
     const user = userEvent.setup()
     renderWithRoute('case-001')
     expect(screen.queryByTestId('review-checklist')).not.toBeInTheDocument()
-    const humanReviewedRadio = screen.getByLabelText(/レビュー済/) as HTMLInputElement
+    const humanReviewedRadio = screen.getByLabelText(/^レビュー済/) as HTMLInputElement
     await user.click(humanReviewedRadio)
+    expect(screen.getByTestId('review-checklist')).toBeInTheDocument()
+  })
+
+  it('ai_reviewed → human_reviewed を選択してもチェックリストが表示される', async () => {
+    mockedUseCases.mockReturnValue({
+      cases: [{ ...mockCase, review_status: 'ai_reviewed' }],
+      loading: false,
+      error: null,
+    })
+    const user = userEvent.setup()
+    renderWithRoute('case-001')
+    expect(screen.queryByTestId('review-checklist')).not.toBeInTheDocument()
+    await user.click(screen.getByLabelText(/^レビュー済/))
     expect(screen.getByTestId('review-checklist')).toBeInTheDocument()
   })
 
   it('review_status を変更してプレビューに進むとtransitionバナーが表示される', async () => {
     const user = userEvent.setup()
     renderWithRoute('case-001')
-    const humanReviewedRadio = screen.getByLabelText(/レビュー済/) as HTMLInputElement
+    const humanReviewedRadio = screen.getByLabelText(/^レビュー済/) as HTMLInputElement
     await user.click(humanReviewedRadio)
     // submit the form
     const previewBtn = screen.getByRole('button', { name: 'プレビュー' })

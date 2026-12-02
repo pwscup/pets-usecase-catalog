@@ -52,11 +52,21 @@
 | `public/resources/<id>.json` | 参考資料1件（[参考資料の形式](resources-json.md)） |
 | `public/resources/index.json` | 参考資料 ID の一覧。自動で作られる。コミットしない |
 
+## AI レビューの記録（`reviews/`）
+
+| パス | 中身 |
+|---|---|
+| `reviews/cases/<id>.md` | 事例の AI レビューの記録（出典の確認結果・主張ごとの引用）。本番には出ない |
+| `reviews/resources/<id>.md` | 参考資料の AI レビューの記録 |
+
+形は[AI でレビューする](../howto/ai-review.md)の「記録の形」。
+
 ## スクリプトとプラグイン
 
 | パス | 中身 |
 |---|---|
 | `scripts/validate-cases.ts` | 全 case.json の検査（[case.json の形式](case-json.md)の「検査の内容」） |
+| `scripts/sample-ai-reviewed.ts` | AIレビュー済みから月1回の抜き取り対象を選ぶ（[AIレビューを抜き取りで確かめる](../howto/audit-ai-reviews.md)） |
 | `scripts/validate-resources.ts` | 全参考資料の検査（[参考資料の形式](resources-json.md)の「検査の内容」） |
 | `scripts/generate-cdei-cases.py` | 英国 CDEI の PETs ガイドから事例を作ったときのスクリプト（一度きりの取り込み用。PR #80） |
 | `plugins/generate-case-index.ts` | `public/cases/index.json` を作る Vite プラグイン |
