@@ -20,7 +20,10 @@
   "tags": [
     "Product",
     "CDEI PETs Adoption Guide",
-    "Synthetic Data"
+    "Synthetic Data",
+    "金融弱者",
+    "プロトタイプ開発",
+    "Hazy"
   ],
   "sources": [
     {
@@ -40,6 +43,12 @@
       "title": "Repository of Privacy Enhancing Technologies (PETs) Use Cases: Finance and insurance",
       "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
       "note": "英国政府の事例集（2024年11月7日公開、事例の追加は2023年6月）。主体（Accenture と銀行の顧客）、試作品の目的、障壁が下がった理由、「想定より8倍速く開始」（Accenture の報告）を参照。精度の記述はない"
+    },
+    {
+      "source_type": "web",
+      "title": "FPF: Repository for Privacy Enhancing Technologies (PETs)",
+      "url": "https://fpf.org/global/repository-for-privacy-enhancing-technologies-pets/",
+      "note": "FPF PETsリポジトリでの掲載"
     }
   ],
   "figures": [
@@ -82,8 +91,8 @@
   "occurred_at": null,
   "status": "seed",
   "created_at": "2026-03-21T07:12:31Z",
-  "updated_at": "2026-12-02T05:58:15Z",
+  "updated_at": "2026-12-02T06:03:20Z",
   "editorial_notes": [
-    "同じ取り組みの事例が fpf-0002 にもある。1件にまとめるかは未決"
+    "同じ取り組みを登録していた fpf-0002（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）"
   ]
 }

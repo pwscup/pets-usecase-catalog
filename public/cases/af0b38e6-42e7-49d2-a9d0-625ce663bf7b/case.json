@@ -19,7 +19,10 @@
   "tags": [
     "Product",
     "CDEI PETs Adoption Guide",
-    "Synthetic Data"
+    "Synthetic Data",
+    "推薦エンジン",
+    "予測分析",
+    "Statice"
   ],
   "sources": [
     {
@@ -45,6 +48,12 @@
       "title": "プライバシー保護合成データの概説と動向（日本総合研究所、2023年6月13日）",
       "url": "https://www.jri.co.jp/MediaLibrary/file/column/opinion/pdf/14266.pdf",
       "note": "二次資料（p.15〜16）。2023年4月28日に Statice の事例ページを参照したもの。課題（利用目的の制限、評価に数週間〜数か月）、「最大で3か月短縮」「4週間短縮」「有用性の評価で元データの97%」を参照"
+    },
+    {
+      "source_type": "web",
+      "title": "FPF: Repository for Privacy Enhancing Technologies (PETs)",
+      "url": "https://fpf.org/global/repository-for-privacy-enhancing-technologies-pets/",
+      "note": "FPF PETsリポジトリでの掲載"
     }
   ],
   "figures": [
@@ -87,9 +96,9 @@
   "occurred_at": null,
   "status": "seed",
   "created_at": "2026-03-21T07:12:31Z",
-  "updated_at": "2026-12-02T05:58:15Z",
+  "updated_at": "2026-12-02T06:03:20Z",
   "domain_sub": "保険",
   "editorial_notes": [
-    "同じ取り組みの事例が fpf-0003 にもある。1件にまとめるかは未決"
+    "同じ取り組みを登録していた fpf-0003（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）"
   ]
 }
