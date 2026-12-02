@@ -10,7 +10,7 @@
   "technology_category": [
     "synthetic_data"
   ],
-  "review_status": "ai_generated",
+  "review_status": "ai_reviewed",
   "summary": "ドイツの保険会社 Provinzial は、予測分析と、顧客に次に勧める商品を予測する推薦エンジン（next best offer）を機械学習で作ろうとしていた。日本総研の資料によれば、プロジェクトの開始時にすべてのデータ分析の用途を見通せないため利用目的が制限され、データの利活用方法の検討や漏洩リスクの評価に数週間から数か月かかることもあった。",
   "value_proposition": "Statice の合成データで機械学習モデルを学習した。英国政府の事例集は、プライバシーリスクの評価にかかったはずの3か月以上を削減したと書いている。日本総研の資料（Statice の事例ページを引用）では、評価にかかる時間を最大で3か月短縮し、社内のデータ共有の手順を変えずにデータ入手までの時間を4週間短縮し、有用性の評価で元データの97%を達成したとされる。短縮した期間は、2つの資料で「3か月以上」と「最大で3か月」と食い違っている。",
   "privacy_enhancement_method": "Statice の合成データ生成ソフトで生成した合成データで、機械学習モデルを学習した。生成の方法と元データの詳細は調査中",
@@ -29,7 +29,7 @@
       "source_type": "web",
       "title": "CDEI PETs Adoption Guide - Repository of Use Cases",
       "url": "https://cdeiuk.github.io/pets-adoption-guide/repository/",
-      "note": "Centre for Data Ethics and Innovation (CDEI) PETs Adoption Guide"
+      "note": "旧 CDEI の PETs Adoption Guide のリポジトリ。英国政府の事例集と同じ文面（2026-12-02 に本文を確認）"
     },
     {
       "source_type": "web",
@@ -48,12 +48,6 @@
       "title": "プライバシー保護合成データの概説と動向（日本総合研究所、2023年6月13日）",
       "url": "https://www.jri.co.jp/MediaLibrary/file/column/opinion/pdf/14266.pdf",
       "note": "二次資料（p.15〜16）。2023年4月28日に Statice の事例ページを参照したもの。課題（利用目的の制限、評価に数週間〜数か月）、「最大で3か月短縮」「4週間短縮」「有用性の評価で元データの97%」を参照"
-    },
-    {
-      "source_type": "web",
-      "title": "FPF: Repository for Privacy Enhancing Technologies (PETs)",
-      "url": "https://fpf.org/global/repository-for-privacy-enhancing-technologies-pets/",
-      "note": "FPF PETsリポジトリでの掲載"
     }
   ],
   "figures": [
@@ -64,7 +58,7 @@
         "nodes": [
           {
             "id": "s1",
-            "label": "保険会社Provinzialの顧客データ",
+            "label": "保険会社 Provinzial の保険データ",
             "category": "source"
           },
           {
@@ -74,12 +68,12 @@
           },
           {
             "id": "p1",
-            "label": "Staticeの合成データ生成で代替データ作成",
+            "label": "Statice の合成データ生成ソフトで合成データを生成",
             "category": "process"
           },
           {
             "id": "a1",
-            "label": "MLモデル訓練・推薦エンジン開発に活用",
+            "label": "機械学習モデル（next best offer の推薦エンジンなど）の学習に使用",
             "category": "application"
           },
           {
@@ -96,9 +90,10 @@
   "occurred_at": null,
   "status": "seed",
   "created_at": "2026-03-21T07:12:31Z",
-  "updated_at": "2026-12-02T06:03:20Z",
+  "updated_at": "2026-12-02T10:49:15Z",
   "domain_sub": "保険",
   "editorial_notes": [
-    "同じ取り組みを登録していた fpf-0003（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）"
+    "同じ取り組みを登録していた fpf-0003（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）",
+    "統合元の fpf-0003 が出典にしていた FPF の PETs リポジトリには、2026-12-02 時点で本事例の記載が見当たらないため、出典から外した"
   ]
 }
