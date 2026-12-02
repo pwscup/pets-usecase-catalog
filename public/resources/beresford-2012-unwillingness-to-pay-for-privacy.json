@@ -1,0 +1,27 @@
+{
+  "id": "beresford-2012-unwillingness-to-pay-for-privacy",
+  "title": "Unwillingness to pay for privacy: A field experiment",
+  "title_ja": "プライバシーにお金を払わない: フィールド実験",
+  "publisher": "ケンブリッジ大学・WZB ベルリン社会科学研究センター（Alastair R. Beresford, Dorothea Kübler, Sören Preibusch）。掲載誌 Economics Letters 117(1), 25–27",
+  "publisher_type": "研究機関・大学",
+  "country": "国際",
+  "kind": "論文",
+  "technology_category": [],
+  "language": [
+    "en"
+  ],
+  "published_at": "2012",
+  "url": "https://doi.org/10.1016/j.econlet.2012.04.077",
+  "links": [
+    {
+      "label": "著者の稿（WZB、PDF）",
+      "url": "https://wzb.eu/system/files/docs/ende/wett/privacy_ec_letters_2011_07_14.pdf"
+    }
+  ],
+  "description": "ベルリン工科大学の学生225人が、実在の DVD 販売店の2つの窓口で実際に DVD を買う実験。一方は月収と生年月日を、もう一方は生まれ年と好きな色を必須にした。月収を求める窓口が1ユーロ安いと、42件中39件がそちらで買った。価格が同じでも、保護の良い窓口に客は増えなかった（15件対17件）。",
+  "recommended_for": "個人がプライバシーにどれだけお金を払うかを、実際の購買で確かめたい人",
+  "review_status": "ai_generated",
+  "note": "全文（著者の稿、2011年7月版）を確認。掲載版との細かい違いはありうる。購入したのは225人中74人",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T03:00:00.000Z"
+}
