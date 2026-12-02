@@ -17,6 +17,7 @@
 | <a id="review-status"></a>review_status | 事例や参考資料の確認状況。`ai_generated`（AI が作り、人の目がまだ入っていない。画面では「未レビュー」）・`ai_reviewed`（AI が出典と照合し引用を記録した。画面では「AIレビュー済み」。人は月1回の抜き取りのみ）・`under_review`・`human_reviewed`（人が確認した）・`flagged`（要確認） |
 | <a id="ai-review"></a>AI レビュー | AI が出典の本文と照合し、主張ごとに原文を引用して `reviews/` に記録すること。条件を満たせば `ai_reviewed` にする。手順は[AI でレビューする](howto/ai-review.md) |
 | <a id="audit"></a>抜き取り確認 | AIレビュー済みから毎月10件を選び、人が記録と出典を突き合わせること。手順は[AIレビューを抜き取りで確かめる](howto/audit-ai-reviews.md) |
+| <a id="knowledge"></a>判断と失敗の記録（knowledge） | なぜ今こうなっているのかを残すファイル群。`docs/knowledge/<接頭語>-<話題>.md`。接頭語は error・uiux・data・process・scope・arch。決まりは[判断と失敗の記録](knowledge/README.md) |
 | <a id="data-flow"></a>data_flow 図 | 事例の流れを source → constraint → process → application → outcome の順に並べた図 |
 | <a id="resource"></a>参考資料 | 「読んだほうがいいもの」。事例集・当局のガイド・報告書・標準など。1件 = `public/resources/<id>.json`。形式は[参考資料の形式](reference/resources-json.md) |
 | <a id="repository"></a>事例集 | 事例をまとめて紹介している外部の資料（OECD PETs リポジトリ、UN の PETs ガイド、英国 CDEI のガイドなど） |

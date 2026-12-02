@@ -66,7 +66,7 @@ flowchart TD
 | 解説 | [全体の構成](explanation/architecture.md) | データの流れと画面の仕組み |
 | 解説 | [事例の作り方とレビューの仕組み](explanation/review-lifecycle.md) | AI 生成から人のレビューまで |
 | 解説 | [設計の原則](explanation/principles.md) | 出典・表現・データについての決まりと理由 |
-| 解説 | [これまでの判断と失敗](explanation/history.md) | 新しいものが上 |
+| 判断と失敗 | [記録の決まりと探し方](knowledge/README.md) | 話題ごとのファイル。接頭語（error・uiux・data・process・scope・arch）で探す |
 
 ## 困ったとき
 
@@ -76,5 +76,5 @@ flowchart TD
 | `npx tsx scripts/validate-cases.ts` が通らない | [case.json の形式](reference/case-json.md) の「検査の内容」 |
 | CI が赤い | [CI が落ちたとき](howto/fix-ci.md) |
 | 追加した事例が一覧に出ない | [環境と自動処理](reference/environments.md) の「困ったとき」 |
-| なぜこうなっているのか知りたい | [これまでの判断と失敗](explanation/history.md) |
+| なぜこうなっているのか知りたい | [判断と失敗の記録](knowledge/README.md)（`ls docs/knowledge/<接頭語>-*`） |
 | どれにも当てはまらない | GitHub の Issue に書く |

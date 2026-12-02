@@ -67,6 +67,7 @@
 |---|---|
 | `scripts/validate-cases.ts` | 全 case.json の検査（[case.json の形式](case-json.md)の「検査の内容」） |
 | `scripts/sample-ai-reviewed.ts` | AIレビュー済みから月1回の抜き取り対象を選ぶ（[AIレビューを抜き取りで確かめる](../howto/audit-ai-reviews.md)） |
+| `scripts/validate-knowledge.ts` | 判断と失敗の記録（`docs/knowledge/`）のファイル名と書式の検査（[判断と失敗の記録](../knowledge/README.md)） |
 | `scripts/validate-resources.ts` | 全参考資料の検査（[参考資料の形式](resources-json.md)の「検査の内容」） |
 | `scripts/generate-cdei-cases.py` | 英国 CDEI の PETs ガイドから事例を作ったときのスクリプト（一度きりの取り込み用。PR #80） |
 | `plugins/generate-case-index.ts` | `public/cases/index.json` を作る Vite プラグイン |
@@ -101,5 +102,6 @@
 | `docs/glossary.md` | 用語集 |
 | `docs/slides.md` | スライドの原本 |
 | `docs/tutorial/` `docs/howto/` `docs/reference/` `docs/explanation/` | 4種類のドキュメント |
+| `docs/knowledge/` | 判断と失敗の記録。1話題 = 1ファイル、`<接頭語>-<話題>.md` |
 | `docs/index.html` | 閲覧ページ（Markdown を表示するだけ） |
 | `docs/slides.html` | スライドの表示（`slides.md` を表示するだけ） |
