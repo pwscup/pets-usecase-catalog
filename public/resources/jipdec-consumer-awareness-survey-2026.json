@@ -1,0 +1,32 @@
+{
+  "id": "jipdec-consumer-awareness-survey-2026",
+  "title": "デジタル社会における消費者意識調査2026",
+  "publisher": "一般財団法人日本情報経済社会推進協会（JIPDEC）",
+  "publisher_type": "業界団体・非営利",
+  "country": "日本",
+  "kind": "報告書",
+  "technology_category": [
+    "anonymization",
+    "differential_privacy",
+    "secure_computation",
+    "synthetic_data",
+    "federated_learning"
+  ],
+  "language": [
+    "ja"
+  ],
+  "published_at": "2026-03-23",
+  "url": "https://www.jipdec.or.jp/archives/publications/h2le1c0000002rnw-att/2026_consumer_awareness_survey_in_a_digital_society.pdf",
+  "links": [
+    {
+      "label": "プレスリリース（2026-03-24）",
+      "url": "https://www.jipdec.or.jp/news/pressrelease/20260324.html"
+    }
+  ],
+  "description": "18〜79歳の1,449人（2026年1月14〜16日、Web 調査）に、個人情報の提供への抵抗感や企業への信頼を聞いた。PETs 5種類を説明文つきで示して安心感を聞くと、「安心できる」と「やや安心できる」の合計は匿名化59.5%、秘密計算56.5%、連合学習49.7%、差分プライバシー47.6%、合成データ44.7%で、「どちらともいえない」が3〜4割あった。",
+  "recommended_for": "日本の消費者が PETs の説明をどう受け止めるかを知りたい人",
+  "review_status": "ai_generated",
+  "note": "報告書 PDF の p.23 の図で数字を確認。設問の文言そのものは報告書に載っていない。説明を見せない群との比較はなく、説明で安心が増えたかは分からない。技術ごとに説明文の書き方が違う",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T03:00:00.000Z"
+}

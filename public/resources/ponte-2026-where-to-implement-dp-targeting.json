@@ -1,0 +1,33 @@
+{
+  "id": "ponte-2026-where-to-implement-dp-targeting",
+  "title": "Where Should Firms Implement Differential Privacy in Targeting? Implications for Profitability",
+  "title_ja": "ターゲティングのどこに差分プライバシーを入れるべきか: 利益への影響",
+  "publisher": "エラスムス大学・フローニンゲン大学・ウィーン経済大学（Gilian R. Ponte ほか）。掲載誌 Journal of Marketing Research 63(6), 1114–1133",
+  "publisher_type": "研究機関・大学",
+  "country": "国際",
+  "kind": "論文",
+  "technology_category": [
+    "differential_privacy"
+  ],
+  "language": [
+    "en"
+  ],
+  "published_at": "2026-05-18",
+  "url": "https://doi.org/10.1177/00222437261455302",
+  "links": [
+    {
+      "label": "エラスムス大学 研究ポータル",
+      "url": "https://pure.eur.nl/en/publications/where-should-firms-implement-differential-privacy-in-targeting-im/"
+    },
+    {
+      "label": "コード（GitHub）",
+      "url": "https://github.com/GilianPonte/private-targeting"
+    }
+  ],
+  "description": "個人データを使ったターゲティング（誰にクーポンを送るか）で、差分プライバシーをモデルの学習の段階に入れる方式（DP-CATE）と、判断の段階で判断そのものを確率的に入れ替える方式（DP-policy）を比べた。顧客747,975人へのクーポン配信のフィールド実験とシミュレーションで、要旨では、判断の段階の方式が他の実装より平均5倍の利益を出し、どちらの方式も強い保護の下で無作為に送るより利益が出るとされる。",
+  "recommended_for": "データそのものに保護をかけるか、使う側に返す結果に保護をかけるかを、利益の面から比べたい人",
+  "review_status": "ai_generated",
+  "note": "要旨と機関リポジトリの書誌、公開コードの README を確認。本文は取得できず。「約4.5倍」「非DPの約46%の利益を維持」は確認できなかった（要旨の値は「他の実装より平均5倍」）",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T03:00:00.000Z"
+}

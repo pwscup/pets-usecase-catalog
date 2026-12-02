@@ -1,0 +1,30 @@
+{
+  "id": "jipdec-it-survey-2026-privacy-governance",
+  "title": "企業IT利活用動向調査2026：プライバシー／個人情報保護に対する取り組み編",
+  "publisher": "一般財団法人日本情報経済社会推進協会（JIPDEC）。調査協力・分析 株式会社アイ・ティ・アール（ITR）",
+  "publisher_type": "業界団体・非営利",
+  "country": "日本",
+  "kind": "報告書",
+  "technology_category": [],
+  "language": [
+    "ja"
+  ],
+  "published_at": "2026-04-16",
+  "url": "https://www.jipdec.or.jp/library/it-resarch/it-resarch2026-04.html",
+  "links": [
+    {
+      "label": "集計結果 PDF",
+      "url": "https://www.jipdec.or.jp/archives/publications/h2le1c000000bl0u-att/ITresarch2026results.pdf"
+    },
+    {
+      "label": "調査の概要",
+      "url": "https://www.jipdec.or.jp/library/it-resarch/it-resarch2026.html"
+    }
+  ],
+  "description": "従業員50名以上の国内企業1,107社（2026年1月、インターネット調査、1社1回答）に、プライバシーガバナンスの取り組みと結果を聞いた。取り組んでいる企業（N=989）のうち、自社の製品・サービスの売上につながった25.8%、取引先の信頼獲得や取引条件のクリアにつながった15.2%と答えた（複数回答）。",
+  "recommended_for": "プライバシーガバナンスの事業上の効果を、日本企業の自己評価で知りたい人",
+  "review_status": "ai_generated",
+  "note": "集計結果 PDF の p.76（Q6_8）で数字を確認。設問はプライバシーガバナンス（責任者の任命、方針の明文化など）に取り組んだ結果の変化で、PETs の導入効果ではない。N=989 は、何も取り組んでいない10.7%を除いた企業とみられる（PDF に母数の条件は書かれていない）",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T03:00:00.000Z"
+}
