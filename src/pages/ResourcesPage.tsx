@@ -49,7 +49,7 @@ export default function ResourcesPage() {
 
   const kindsPresent = RESOURCE_KIND_OPTIONS.filter((k) => resources.some((r) => r.kind === k))
   const shown = useMemo(() => sortResources(filterResources(resources, filter)), [resources, filter])
-  const hasAiGenerated = resources.some((r) => r.review_status === 'ai_generated')
+  const hasNotHumanReviewed = resources.some((r) => r.review_status === 'ai_generated' || r.review_status === 'ai_reviewed')
   const isFiltered = filter.q || filter.kind.length || filter.tech.length || filter.japaneseOnly
 
   return (
@@ -59,9 +59,9 @@ export default function ResourcesPage() {
         <p className="text-sm text-gray-600">
           PETs を検討するときに読んでおきたい、事例集・当局のガイド・報告書・標準などをまとめています。題名を押すと資料本体が開きます。
         </p>
-        {hasAiGenerated && (
+        {hasNotHumanReviewed && (
           <p className="text-xs text-yellow-800 bg-yellow-50 border border-yellow-200 rounded px-3 py-2" data-testid="resources-ai-notice">
-            「{REVIEW_STATUS_LABELS.ai_generated}」の付いた資料の説明文は、AI が資料をもとに作成したもので、人による確認が済んでいません。内容は必ず資料本体で確かめてください。
+            資料の説明文は AI が資料をもとに作成しています。「{REVIEW_STATUS_LABELS.ai_generated}」は人による確認が済んでいないもの、「{REVIEW_STATUS_LABELS.ai_reviewed}」は AI が資料の本文と照合済みで、人による確認は抜き取りのみのものです。内容は必ず資料本体で確かめてください。
           </p>
         )}
       </div>
