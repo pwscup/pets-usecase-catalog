@@ -70,9 +70,9 @@ describe('CaseDetailPage', () => {
     expect(screen.getByText('テスト概要の内容です')).toBeInTheDocument()
   })
 
-  it('左カラムにvalue_propositionが「PETs適用により得られた価値」として表示される', () => {
+  it('左カラムにvalue_propositionが「価値」として表示される', () => {
     renderWithRoute('case-001')
-    expect(screen.getByText('PETs適用により得られた価値')).toBeInTheDocument()
+    expect(screen.getByTestId('section-heading-outcome')).toHaveTextContent(/^価値$/)
     expect(screen.getByText('テスト成果の内容です')).toBeInTheDocument()
   })
 
@@ -159,25 +159,25 @@ describe('CaseDetailPage', () => {
     mockedUseCases.mockReturnValue({ cases: [caseWithFigure], loading: false, error: null })
     renderWithRoute('case-001')
     expect(screen.getByTestId('section-heading-constraint')).toHaveTextContent('課題：テスト制約')
-    expect(screen.getByTestId('section-heading-outcome')).toHaveTextContent('PETs適用により得られた価値：テスト成果')
+    expect(screen.getByTestId('section-heading-outcome')).toHaveTextContent('価値：テスト成果')
   })
 
   it('data_flow図がない場合、見出しはキーワード付きでない汎用表記になる', () => {
     renderWithRoute('case-001')
     expect(screen.getByTestId('section-heading-constraint')).toHaveTextContent(/^課題$/)
-    expect(screen.getByTestId('section-heading-outcome')).toHaveTextContent(/^PETs適用により得られた価値$/)
+    expect(screen.getByTestId('section-heading-outcome')).toHaveTextContent(/^価値$/)
   })
 
   it('review_statusバッジが表示される', () => {
     renderWithRoute('case-001')
     expect(screen.getByTestId('review-status-badge')).toBeInTheDocument()
-    expect(screen.getByText('AI生成')).toBeInTheDocument()
+    expect(screen.getByText('未レビュー')).toBeInTheDocument()
   })
 
-  it('AI生成の注意書きが表示される', () => {
+  it('未レビューの注意書きが表示される', () => {
     renderWithRoute('case-001')
     expect(screen.getByTestId('review-alert')).toBeInTheDocument()
-    expect(screen.getByText(/公開情報をもとにAIを用いて整理したものです/)).toBeInTheDocument()
+    expect(screen.getByText(/公開情報をもとにAIを用いて整理したもので、人によるレビューがまだ済んでいません/)).toBeInTheDocument()
   })
 
   it('human_reviewedの場合は注意書きが表示されない', () => {
@@ -195,20 +195,14 @@ describe('CaseDetailPage', () => {
     expect(screen.getByText('合成データ')).toBeInTheDocument()
   })
 
-  it('ai_generated の場合「レビュー済みとして編集・提出」ボタンが表示される', () => {
-    renderWithRoute('case-001')
-    const cta = screen.getByTestId('review-cta')
-    expect(cta).toBeInTheDocument()
-    expect(cta).toHaveAttribute('href', '/cases/case-001/edit')
-  })
-
-  it('human_reviewed の場合「レビュー済みとして編集・提出」ボタンは表示されない', () => {
+  it('review_status に関わらず「編集」ボタンは1つだけ表示される', () => {
     mockedUseCases.mockReturnValue({
       cases: [{ ...mockCase, review_status: 'human_reviewed' }],
       loading: false,
       error: null,
     })
     renderWithRoute('case-001')
+    expect(screen.getAllByText('編集')).toHaveLength(1)
     expect(screen.queryByTestId('review-cta')).not.toBeInTheDocument()
   })
 })
