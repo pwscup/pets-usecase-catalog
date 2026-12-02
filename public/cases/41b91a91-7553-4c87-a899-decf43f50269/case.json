@@ -11,8 +11,8 @@
   "technology_category": [
     "synthetic_data"
   ],
-  "review_status": "ai_generated",
-  "summary": "Accenture は、取引履歴から経済的に弱い立場にある顧客を早く見つけるアプリの試作品を作る「Fostering Better Finance」プロジェクトを、銀行の顧客と進めていた。実際の顧客データを使うと、銀行と一緒に作業するうえでのセキュリティとガバナンスの障壁が大きかった。",
+  "review_status": "ai_reviewed",
+  "summary": "Accenture は「Fostering Better Finance」プロジェクトで、取引履歴から経済的に弱い立場にある顧客を早く見つけ、早めに支援できるようにするアプリの試作品を、銀行の顧客と一緒に作ろうとしていた。実際の顧客データは機微な情報を含むため、使うとリスクがあり、銀行と一緒に作業するうえでのセキュリティとガバナンスの障壁になる。",
   "value_proposition": "Hazy の合成データ生成モデルで作った合成データを使い、実際の顧客データで試す前に試作品を作った。英国政府の事例集では、機微な顧客データを使わないことでリスクが下がり、セキュリティとガバナンスの障壁が下がったため、想定より8倍速くプロジェクトを開始できたと Accenture が報告したとされる。「8倍」の基準（想定していた期間）は書かれていない。",
   "privacy_enhancement_method": "Hazy の合成データ生成モデルで生成した合成データを、実際の顧客データの代わりに試作品の開発に使った。生成の方法と元データの詳細は調査中",
   "safety_assurance_method": "調査中",
@@ -30,7 +30,7 @@
       "source_type": "web",
       "title": "CDEI PETs Adoption Guide - Repository of Use Cases",
       "url": "https://cdeiuk.github.io/pets-adoption-guide/repository/",
-      "note": "Centre for Data Ethics and Innovation (CDEI) PETs Adoption Guide"
+      "note": "旧 CDEI の PETs Adoption Guide のリポジトリ。英国政府の事例集と同じ文面（2026-12-02 に本文を確認）"
     },
     {
       "source_type": "web",
@@ -43,12 +43,6 @@
       "title": "Repository of Privacy Enhancing Technologies (PETs) Use Cases: Finance and insurance",
       "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
       "note": "英国政府の事例集（2024年11月7日公開、事例の追加は2023年6月）。主体（Accenture と銀行の顧客）、試作品の目的、障壁が下がった理由、「想定より8倍速く開始」（Accenture の報告）を参照。精度の記述はない"
-    },
-    {
-      "source_type": "web",
-      "title": "FPF: Repository for Privacy Enhancing Technologies (PETs)",
-      "url": "https://fpf.org/global/repository-for-privacy-enhancing-technologies-pets/",
-      "note": "FPF PETsリポジトリでの掲載"
     }
   ],
   "figures": [
@@ -64,12 +58,12 @@
           },
           {
             "id": "s2",
-            "label": "実データの利用にはセキュリティとガバナンスの手続きが必要",
+            "label": "実データを使うとセキュリティとガバナンスの障壁になる",
             "category": "constraint"
           },
           {
             "id": "p1",
-            "label": "Hazyの合成データで代替データセットを生成",
+            "label": "Hazy の合成データ生成モデルで合成データを生成",
             "category": "process"
           },
           {
@@ -91,8 +85,9 @@
   "occurred_at": null,
   "status": "seed",
   "created_at": "2026-03-21T07:12:31Z",
-  "updated_at": "2026-12-02T06:03:20Z",
+  "updated_at": "2026-12-02T10:49:15Z",
   "editorial_notes": [
-    "同じ取り組みを登録していた fpf-0002（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）"
+    "同じ取り組みを登録していた fpf-0002（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）",
+    "統合元の fpf-0002 が出典にしていた FPF の PETs リポジトリには、2026-12-02 時点で本事例の記載が見当たらないため、出典から外した"
   ]
 }
