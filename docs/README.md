@@ -51,6 +51,8 @@ flowchart TD
 | ハウツー | [参考資料を1件追加する](howto/add-resource.md) | 事例集・ガイド・報告書などを「読んだほうがいいもの」に足す |
 | ハウツー | [既存の事例を補完する](howto/enrich-case.md) | 追加の文献で情報を足す・出典を足す |
 | ハウツー | [事例をレビューする](howto/review-case.md) | `ai_generated` を `human_reviewed` に上げる |
+| ハウツー | [AI でレビューする](howto/ai-review.md) | AI が出典と照合して「AIレビュー済み」にする |
+| ハウツー | [AIレビューを抜き取りで確かめる](howto/audit-ai-reviews.md) | 毎月10件を人が突き合わせ、AI レビューの精度を測る |
 | ハウツー | [選択肢を増やす](howto/add-option.md) | 分野・ユースケース分類・技術カテゴリを足す |
 | ハウツー | [本番に出す](howto/release.md) | `develop` を `main` にマージして公開する |
 | ハウツー | [CI が落ちたとき](howto/fix-ci.md) | 原因の切り分けと直し方 |

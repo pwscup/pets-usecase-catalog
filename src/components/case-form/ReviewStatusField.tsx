@@ -4,6 +4,7 @@ import { REVIEW_STATUS_OPTIONS, REVIEW_STATUS_LABELS } from '../../constants/cat
 
 const STATUS_DESCRIPTIONS: Record<string, string> = {
   ai_generated: 'AIが文献から自動生成した状態。人手による整合性確認は未実施。',
+  ai_reviewed: 'AIが出典の本文と照合し、主張ごとの引用を記録した状態（reviews/ に記録）。人の確認は月1回の抜き取りのみ。',
   under_review: '誰かがレビュー作業中。着手表明として一時的に使う。',
   human_reviewed: '人手で出典と照合し、記述が妥当と判断した状態。サイトでは緑色のバッジで表示される。',
   flagged: 'レビューの結果、記述に疑義がある・出典が追えない等で保留する状態。',
@@ -21,7 +22,7 @@ export default function ReviewStatusField({ originalStatus }: { originalStatus?:
   const { register, watch } = useFormContext<CaseFormData>()
   const current = watch('review_status') ?? 'ai_generated'
   const transitioningToReviewed =
-    originalStatus === 'ai_generated' && current === 'human_reviewed'
+    (originalStatus === 'ai_generated' || originalStatus === 'ai_reviewed') && current === 'human_reviewed'
 
   return (
     <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">

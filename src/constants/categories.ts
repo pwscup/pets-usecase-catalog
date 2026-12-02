@@ -60,6 +60,7 @@ export const DATA_FLOW_NODE_ID_PREFIX: Record<DataFlowNodeCategory, string> = {
 
 export const REVIEW_STATUS_OPTIONS = [
   'ai_generated',
+  'ai_reviewed',
   'human_reviewed',
   'flagged',
   'under_review',
@@ -67,6 +68,7 @@ export const REVIEW_STATUS_OPTIONS = [
 
 export const REVIEW_STATUS_LABELS: Record<string, string> = {
   ai_generated: '未レビュー',
+  ai_reviewed: 'AIレビュー済み',
   human_reviewed: 'レビュー済',
   flagged: '要確認',
   under_review: 'レビュー中',

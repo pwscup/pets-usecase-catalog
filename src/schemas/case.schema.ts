@@ -105,7 +105,7 @@ export const caseSchema = z.object({
     z.enum(["synthetic_data", "differential_privacy", "anonymization", "federated_learning", "secure_computation", "distributed_analytics"]).transform((s) => [s]),
   ]).default(["synthetic_data"]),
   review_status: z
-    .enum(["ai_generated", "human_reviewed", "flagged", "under_review"])
+    .enum(["ai_generated", "ai_reviewed", "human_reviewed", "flagged", "under_review"])
     .default("ai_generated"),
   image: z.string().optional(),
   summary: z.string().default(""),
@@ -157,7 +157,7 @@ export const caseFormSchema = z.object({
   organization: z.string().default(''),
   usecase_category: z.array(z.string()).default([]),
   technology_category: z.array(z.enum(['synthetic_data', 'differential_privacy', 'anonymization', 'federated_learning', 'secure_computation', 'distributed_analytics'])).default(['synthetic_data']),
-  review_status: z.enum(['ai_generated', 'human_reviewed', 'flagged', 'under_review']).default('ai_generated'),
+  review_status: z.enum(['ai_generated', 'ai_reviewed', 'human_reviewed', 'flagged', 'under_review']).default('ai_generated'),
   summary: z.string().default(''),
   value_proposition: z.string().default(''),
   privacy_enhancement_method: z.string().default('調査中'),

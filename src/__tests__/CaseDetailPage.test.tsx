@@ -180,6 +180,17 @@ describe('CaseDetailPage', () => {
     expect(screen.getByText(/公開情報をもとにAIを用いて整理したもので、人によるレビューがまだ済んでいません/)).toBeInTheDocument()
   })
 
+  it('ai_reviewed の場合は「AIレビュー済み」と、抜き取りのみである旨の注意書きが表示される', () => {
+    mockedUseCases.mockReturnValue({
+      cases: [{ ...mockCase, review_status: 'ai_reviewed' }],
+      loading: false,
+      error: null,
+    })
+    renderWithRoute('case-001')
+    expect(screen.getByTestId('review-status-badge')).toHaveTextContent('AIレビュー済み')
+    expect(screen.getByText(/人による確認は抜き取りでのみ行っています/)).toBeInTheDocument()
+  })
+
   it('human_reviewedの場合は注意書きが表示されない', () => {
     mockedUseCases.mockReturnValue({
       cases: [{ ...mockCase, review_status: 'human_reviewed' }],
