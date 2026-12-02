@@ -1,6 +1,6 @@
 {
   "id": "fpf-0003",
-  "title": "Provinzial：保険の商品推薦モデルを合成データで学習し、プライバシー評価を約3か月短縮",
+  "title": "Provinzial：保険の商品推薦モデルを合成データで学習し、プライバシーリスクの評価を短縮",
   "region": "国外",
   "domain": "金融",
   "domain_sub": "保険",
@@ -13,11 +13,11 @@
     "synthetic_data"
   ],
   "review_status": "ai_generated",
-  "summary": "ドイツの公的保険グループ Provinzial は、100万人超の顧客に次に勧める商品を予測する推薦モデル（next best offer）を作ろうとしていた。実際の顧客データでモデルを作るには、データのプライバシーリスクを評価する手続きに時間がかかり、データを使い始めるまでも待つ必要があった。",
-  "value_proposition": "Statice の合成データで推薦モデルを学習した。Statice の事例ページでは、プライバシーリスクの評価をソフトで自動化して最大・約3か月を削減し、データを使い始めるまでの時間を4週間短縮し、合成データで学習したモデルは実データで学習した場合の97%の性能だったとされる。英国政府の事例集は「プライバシーリスクの評価にかかったはずの3か月以上を削減した」と書いている。",
-  "privacy_enhancement_method": "Statice の合成データ生成ソフトで、保険顧客のデータから合成データを生成し、推薦モデルの学習に使った",
-  "safety_assurance_method": "Statice のソフトでプライバシーリスクの評価を自動化した（Statice の事例ページ）。評価の指標や方法の詳細は調査中",
-  "utility_evaluation_method": "合成データで学習したモデルの性能を、実データで学習したモデルと比べて97%（指標名は出典に書かれていない）。匿名性を保ちつつ合成データの有用性80%超。有用性の評価の自動化で約1か月の手作業を削減（Statice の事例ページ）",
+  "summary": "ドイツの保険会社 Provinzial は、予測分析と、顧客に次に勧める商品を予測する推薦エンジン（next best offer）を機械学習で作ろうとしていた。日本総研の資料によれば、プロジェクトの開始時にすべてのデータ分析の用途を見通せないため利用目的が制限され、データの利活用方法の検討や漏洩リスクの評価に数週間から数か月かかることもあった。",
+  "value_proposition": "Statice の合成データで機械学習モデルを学習した。英国政府の事例集は、プライバシーリスクの評価にかかったはずの3か月以上を削減したと書いている。日本総研の資料（Statice の事例ページを引用）では、評価にかかる時間を最大で3か月短縮し、社内のデータ共有の手順を変えずにデータ入手までの時間を4週間短縮し、有用性の評価で元データの97%を達成したとされる。短縮した期間は、2つの資料で「3か月以上」と「最大で3か月」と食い違っている。",
+  "privacy_enhancement_method": "Statice の合成データ生成ソフトで生成した合成データで、機械学習モデルを学習した。生成の方法と元データの詳細は調査中",
+  "safety_assurance_method": "調査中",
+  "utility_evaluation_method": "日本総研の資料では「合成データを使用して機械学習モデルを学習させ、有用性の評価で元データの97%を達成」とされる。97%が何の指標か、何と比べたかは書かれていない",
   "tags": [
     "保険",
     "推薦エンジン",
@@ -31,7 +31,7 @@
       "source_type": "web",
       "title": "GOV.UK: Repository of PETs Use Cases - Finance and Insurance",
       "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
-      "note": "英国政府の事例集。「3か月以上（over three months）を削減」の記述を参照"
+      "note": "英国政府の事例集（2024年11月7日公開、事例の追加は2023年6月）。主体、推薦エンジン、「プライバシーリスクの評価にかかったはずの3か月以上を削減」を参照。精度の記述はない"
     },
     {
       "source_type": "web",
@@ -43,13 +43,13 @@
       "source_type": "pdf",
       "title": "プライバシー保護合成データの概説と動向",
       "url": "https://www.jri.co.jp/MediaLibrary/file/column/opinion/pdf/14266.pdf",
-      "note": "Provinzialの効果（短縮、97%）に言及"
+      "note": "二次資料（p.15〜16）。2023年4月28日に Statice の事例ページを参照したもの。課題（利用目的の制限、評価に数週間〜数か月）、「最大で3か月短縮」「4週間短縮」「有用性の評価で元データの97%」を参照"
     },
     {
       "source_type": "web",
       "title": "Provinzial: predictive analytics with synthetic insurance data（Statice）",
       "url": "https://www.statice.ai/case-study/provinzial-predictive-analytics-synthetic-insurance-data",
-      "note": "Statice の事例ページ。2026-12 時点で証明書エラーで開けず、Web Archive の2023年10月3日の保存版で「最大・約3か月」「4週間短縮」「97%」「有用性80%超」を確認"
+      "note": "Statice の事例ページ。2026-12 時点で開けず、記述の根拠にしていない。数字は日本総研の資料による"
     }
   ],
   "figures": [
@@ -80,7 +80,7 @@
           },
           {
             "id": "a2",
-            "label": "プライバシーリスクの評価にかかる時間を短縮（約3か月）",
+            "label": "プライバシーリスクの評価にかかる時間を短縮",
             "category": "outcome"
           }
         ],
@@ -92,7 +92,7 @@
   "status": "draft",
   "occurred_at": null,
   "created_at": "2026-03-05T00:00:00+09:00",
-  "updated_at": "2026-12-02T05:29:26Z",
+  "updated_at": "2026-12-02T05:58:15Z",
   "editorial_notes": [
     "同じ取り組みの事例が af0b38e6-42e7-49d2-a9d0-625ce663bf7b にもある。1件にまとめるかは未決"
   ]

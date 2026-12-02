@@ -12,9 +12,9 @@
     "synthetic_data"
   ],
   "review_status": "ai_generated",
-  "summary": "Accenture は銀行顧客向けの「Fostering Better Finance」プロジェクトで、取引履歴から経済的に弱い立場にある顧客を早く見つけるアプリの試作品を作ろうとしていた。実際の顧客の取引データを使うには、銀行側のセキュリティとガバナンスの手続きが必要で、顧客がサンプルデータを用意するまでに数か月かかる可能性があった。",
-  "value_proposition": "Hazy の合成データ生成モデルで、顧客データの内容にもとづく架空の口座情報と3年分の取引履歴を作り、実データを受け取る前に試作品を作った。英国政府の事例集では、機微な顧客データを使わないことでセキュリティとガバナンスの障壁が下がり、想定より8倍速くプロジェクトを開始できたと Accenture が報告したとされる。Hazy の記事では、最初の打ち合わせから合成データでのモデル学習まで3週間未満だった。",
-  "privacy_enhancement_method": "Hazy の合成データ生成モデルで、架空の個人の口座情報と取引履歴を生成。Accenture には実際の顧客データを渡していない（Hazy の事例ページでは「実データ0件」）",
+  "summary": "Accenture は、取引履歴から経済的に弱い立場にある顧客を早く見つけるアプリの試作品を作る「Fostering Better Finance」プロジェクトを、銀行の顧客と進めていた。実際の顧客データを使うと、銀行と一緒に作業するうえでのセキュリティとガバナンスの障壁が大きかった。",
+  "value_proposition": "Hazy の合成データ生成モデルで作った合成データを使い、実際の顧客データで試す前に試作品を作った。英国政府の事例集では、機微な顧客データを使わないことでリスクが下がり、セキュリティとガバナンスの障壁が下がったため、想定より8倍速くプロジェクトを開始できたと Accenture が報告したとされる。「8倍」の基準（想定していた期間）は書かれていない。",
+  "privacy_enhancement_method": "Hazy の合成データ生成モデルで生成した合成データを、実際の顧客データの代わりに試作品の開発に使った。生成の方法と元データの詳細は調査中",
   "safety_assurance_method": "調査中",
   "utility_evaluation_method": "調査中",
   "tags": [
@@ -29,25 +29,13 @@
       "source_type": "web",
       "title": "GOV.UK: Repository of PETs Use Cases - Finance and Insurance",
       "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
-      "note": "英国政府の事例集。「想定より8倍速く開始」と、障壁が下がった理由を参照"
+      "note": "英国政府の事例集（2024年11月7日公開、事例の追加は2023年6月）。主体（Accenture と銀行の顧客）、試作品の目的、障壁が下がった理由、「想定より8倍速く開始」（Accenture の報告）を参照。精度の記述はない"
     },
     {
       "source_type": "web",
       "title": "FPF: Repository for Privacy Enhancing Technologies (PETs)",
       "url": "https://fpf.org/global/repository-for-privacy-enhancing-technologies-pets/",
       "note": "FPF PETsリポジトリでの掲載"
-    },
-    {
-      "source_type": "web",
-      "title": "Accenture unlocks customer project with synthetic data（Hazy）",
-      "url": "https://hazy.com/resources/accenture-unlocks-customer-project-with-synthetic-data",
-      "note": "Hazy の事例ページ。2026-12 時点で404。Web Archive の2024年2月の保存版で「8× faster elapsed time to project kick off」「実データ0件」を確認"
-    },
-    {
-      "source_type": "web",
-      "title": "Synthetic data: Accenture case study（Hazy、2020年5月28日）",
-      "url": "https://hazy.com/resources/2020/05/28/synthetic-data-accenture-case-study",
-      "note": "Hazy の記事。現在404。保存版で「最初の打ち合わせから3週間未満」「合成データなしでは数か月かかった可能性」を確認"
     }
   ],
   "figures": [
@@ -68,7 +56,7 @@
           },
           {
             "id": "p1",
-            "label": "Hazyプラットフォームで合成取引データを生成",
+            "label": "Hazyの合成データ生成モデルで合成データを生成",
             "category": "process"
           },
           {
@@ -88,9 +76,9 @@
     }
   ],
   "status": "draft",
-  "occurred_at": "2020",
+  "occurred_at": null,
   "created_at": "2026-03-05T00:00:00+09:00",
-  "updated_at": "2026-12-02T05:29:26Z",
+  "updated_at": "2026-12-02T05:58:15Z",
   "editorial_notes": [
     "同じ取り組みの事例が 41b91a91-7553-4c87-a899-decf43f50269 にもある。1件にまとめるかは未決"
   ]
