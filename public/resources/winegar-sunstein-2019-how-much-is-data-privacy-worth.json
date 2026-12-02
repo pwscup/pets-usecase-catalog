@@ -1,0 +1,27 @@
+{
+  "id": "winegar-sunstein-2019-how-much-is-data-privacy-worth",
+  "title": "How Much Is Data Privacy Worth? A Preliminary Investigation",
+  "title_ja": "データのプライバシーの価値はいくらか: 予備的な調査",
+  "publisher": "ハーバード大学ロースクール（Angela G. Winegar, Cass R. Sunstein）。掲載誌 Journal of Consumer Policy 42, 425–440",
+  "publisher_type": "研究機関・大学",
+  "country": "米国",
+  "kind": "論文",
+  "technology_category": [],
+  "language": [
+    "en"
+  ],
+  "published_at": "2019",
+  "url": "https://doi.org/10.1007/s10603-019-09419-y",
+  "links": [
+    {
+      "label": "討議資料版（PDF）",
+      "url": "https://laweconcenter.law.harvard.edu/wp-content/uploads/2024/11/Sunstein_1017.pdf"
+    }
+  ],
+  "description": "米国のオンライン調査（2,416人）で、データのプライバシーを保つために月いくら払うか（WTP）と、個人データへのアクセスを許すのに月いくら求めるか（WTA）を聞いた。中央値は WTP が月5ドル、WTA が月80ドル。14%はプライバシーに何も払わないと答え、健康データだと WTA は高くなった。",
+  "recommended_for": "データ提供の報酬と、保護つきサービスの価格を、別々に見積もる根拠がほしい人",
+  "review_status": "ai_generated",
+  "note": "全文（討議資料版）を確認。表明選好の調査で、実際の取引ではない",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T03:00:00.000Z"
+}

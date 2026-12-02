@@ -1,0 +1,100 @@
+{
+  "id": "34bb658b-7f8d-43af-b8cf-b54175e8a716",
+  "title": "Statflo：既存顧客へのタブレットのクロスセルを、外部の合成データで補って予測",
+  "region": "国外",
+  "domain": "通信",
+  "domain_sub": "無線通信の既存顧客へのクロスセル",
+  "organization": "Statflo / Arima",
+  "usecase_category": [
+    "データ販売"
+  ],
+  "technology_category": [
+    "synthetic_data"
+  ],
+  "review_status": "ai_generated",
+  "occurred_at": "2025-01",
+  "summary": "Statflo は、プランの更新という主な目的を保ちつつ、既存顧客にタブレットを追加で売り込みたかった。しかし自社の無線通信の利用データだけでは購入見込みの高い顧客を見分けられず、既存の機械学習モデルは精度（precision・recall）と説明のしやすさが弱かった。見込みの低い顧客への連絡が無駄になり、顧客体験を損なうおそれもあった。個人を特定できる情報（PII）を共有・露出しないことが条件だった。",
+  "value_proposition": "Arima の合成データ「Synthetic Society」を自社の利用データと組み合わせた。Arima が4,000以上の属性からタブレット購入と関係の深い20変数（所得、世帯構成、住居形態、購買心理など）を選び、Statflo はそれを使って XGBoost のモデルを学習した。ベンダーの事例紹介では、F1 スコアが2〜6倍になり、Statflo の顧客企業のタブレット販売が16%増え、見込みの低い顧客への連絡が減ったと報告されている。持ち家の世帯や子どものいる家族でタブレットへの関心が高いといった、購入の要因も読み取れるようになったとされる。比較の相手・期間・件数は書かれていない。",
+  "privacy_enhancement_method": "Arima の合成データ「Synthetic Society」を外部データとして使い、自社の顧客データと組み合わせた。顧客の PII は共有も要求もしていないとされる。合成データの生成方法と元データは事例ページに書かれていない",
+  "safety_assurance_method": "調査中",
+  "utility_evaluation_method": "既存モデルとの比較で F1 スコアが2〜6倍（precision と recall の両方が改善）と報告されている。基準値、評価の期間・件数は書かれていない",
+  "tags": [
+    "タブレット販売16%増",
+    "クロスセル",
+    "Synthetic Society",
+    "外部データ補完"
+  ],
+  "sources": [
+    {
+      "source_type": "web",
+      "title": "How using Synthetic Data increased Statflo's customer targeting accuracy and sales by 16%",
+      "url": "https://arimadata.com/company/cases/how-using-synthetic-data-increased-statflos-customer-targeting-accuracy-and-sales-by-16-3c705d91b04e/",
+      "note": "Arima（ベンダー）の事例紹介ページ（2025年1月24日）。2026-12-02 に本文を確認。16%は「Statflo の顧客企業のタブレット販売」の増加で、タイトルの「ターゲティング精度16%」に当たる数字は本文にない。Statflo の業態、合成データの生成方法と元データは書かれていない"
+    }
+  ],
+  "figures": [
+    {
+      "type": "data_flow",
+      "title": "外部の合成人口データでタブレットの購入見込みを予測する流れ",
+      "data": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Statflo の自社の無線通信の利用データ",
+            "category": "source"
+          },
+          {
+            "id": "s2",
+            "label": "自社データだけでは購入見込みを見分けられず、PII は共有できない",
+            "category": "constraint"
+          },
+          {
+            "id": "p1",
+            "label": "Arima の合成データ（4,000以上の属性）から20変数を選んで結合",
+            "category": "process"
+          },
+          {
+            "id": "a1",
+            "label": "タブレットの購入見込みの予測モデル（XGBoost）",
+            "category": "application"
+          },
+          {
+            "id": "a2",
+            "label": "F1 スコア2〜6倍、タブレット販売16%増（ベンダー報告）",
+            "category": "outcome"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s1",
+            "to": "p1",
+            "label": ""
+          },
+          {
+            "from": "s2",
+            "to": "p1",
+            "label": ""
+          },
+          {
+            "from": "p1",
+            "to": "a1",
+            "label": ""
+          },
+          {
+            "from": "a1",
+            "to": "a2",
+            "label": ""
+          }
+        ]
+      },
+      "note": "事例ページの記述から作成"
+    }
+  ],
+  "editorial_notes": [
+    "保護のために自社データを合成データに置き換えた事例ではなく、外部の合成データで自社データを補った事例。合成データを使った PETs のユースケースとして収録する（#260）",
+    "16%増の比較の相手（対照群・期間・件数）は出典に書かれていない"
+  ],
+  "status": "draft",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T05:31:49Z"
+}
