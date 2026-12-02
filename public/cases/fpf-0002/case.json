@@ -1,22 +1,22 @@
 {
   "id": "fpf-0002",
-  "title": "Accenture：金融弱者早期把握アプリのプロトタイプ開発への合成データ活用",
+  "title": "Hazy／Accenture：合成データで銀行の脆弱な顧客を見つける試作品を開発",
   "region": "国外",
   "domain": "金融",
   "organization": "Accenture / Hazy",
   "usecase_category": [
-    "組織間データ共有",
+    "外部分析者活用",
     "フィージビリティ検証"
   ],
   "technology_category": [
     "synthetic_data"
   ],
   "review_status": "ai_generated",
-  "summary": "英国政府の「Fostering Better Finance」プロジェクトにおいて、経済的に困窮するリスクのある顧客を早期に把握するアプリを開発する必要があったが、実際の顧客取引データへのアクセスには厳格なセキュリティ審査やガバナンス手続きが求められ、プロジェクトの立ち上げに長期間を要していた。",
-  "value_proposition": "Hazy社の合成データを活用することで、機密データへのアクセスに必要な審査やガバナンス手続きを省略し、プロジェクト開始までの期間を8分の1に短縮した。実データを使う前にプロトタイプの有効性を検証する新たなアプローチを実証した。",
-  "privacy_enhancement_method": "Hazy社の合成データ生成プラットフォームを使用。実際の顧客取引データと同等の統計的特性（取引パターン、金額分布など）を持つ合成データを自動生成。",
-  "safety_assurance_method": "合成データには実在の顧客情報が一切含まれないため、データ漏洩が発生しても個人が特定されるリスクがない。これにより厳格なセキュリティ・ガバナンス要件を大幅に簡素化できた。",
-  "utility_evaluation_method": "生成した合成データでプロトタイプアプリを実際に開発し、経済的困窮リスクのある顧客の検出に必要な分析精度が維持されていることを実証。",
+  "summary": "Accenture は銀行顧客向けの「Fostering Better Finance」プロジェクトで、取引履歴から経済的に弱い立場にある顧客を早く見つけるアプリの試作品を作ろうとしていた。実際の顧客の取引データを使うには、銀行側のセキュリティとガバナンスの手続きが必要で、顧客がサンプルデータを用意するまでに数か月かかる可能性があった。",
+  "value_proposition": "Hazy の合成データ生成モデルで、顧客データの内容にもとづく架空の口座情報と3年分の取引履歴を作り、実データを受け取る前に試作品を作った。英国政府の事例集では、機微な顧客データを使わないことでセキュリティとガバナンスの障壁が下がり、想定より8倍速くプロジェクトを開始できたと Accenture が報告したとされる。Hazy の記事では、最初の打ち合わせから合成データでのモデル学習まで3週間未満だった。",
+  "privacy_enhancement_method": "Hazy の合成データ生成モデルで、架空の個人の口座情報と取引履歴を生成。Accenture には実際の顧客データを渡していない（Hazy の事例ページでは「実データ0件」）",
+  "safety_assurance_method": "調査中",
+  "utility_evaluation_method": "調査中",
   "tags": [
     "金融弱者",
     "プロトタイプ開発",
@@ -29,13 +29,25 @@
       "source_type": "web",
       "title": "GOV.UK: Repository of PETs Use Cases - Finance and Insurance",
       "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
-      "note": "UK政府PETsリポジトリにおけるHazy/Accenture事例"
+      "note": "英国政府の事例集。「想定より8倍速く開始」と、障壁が下がった理由を参照"
     },
     {
       "source_type": "web",
       "title": "FPF: Repository for Privacy Enhancing Technologies (PETs)",
       "url": "https://fpf.org/global/repository-for-privacy-enhancing-technologies-pets/",
       "note": "FPF PETsリポジトリでの掲載"
+    },
+    {
+      "source_type": "web",
+      "title": "Accenture unlocks customer project with synthetic data（Hazy）",
+      "url": "https://hazy.com/resources/accenture-unlocks-customer-project-with-synthetic-data",
+      "note": "Hazy の事例ページ。2026-12 時点で404。Web Archive の2024年2月の保存版で「8× faster elapsed time to project kick off」「実データ0件」を確認"
+    },
+    {
+      "source_type": "web",
+      "title": "Synthetic data: Accenture case study（Hazy、2020年5月28日）",
+      "url": "https://hazy.com/resources/2020/05/28/synthetic-data-accenture-case-study",
+      "note": "Hazy の記事。現在404。保存版で「最初の打ち合わせから3週間未満」「合成データなしでは数か月かかった可能性」を確認"
     }
   ],
   "figures": [
@@ -51,7 +63,7 @@
           },
           {
             "id": "s2",
-            "label": "機密データのセキュリティ・ガバナンス障壁",
+            "label": "実データの利用にはセキュリティとガバナンスの手続きが必要",
             "category": "constraint"
           },
           {
@@ -66,7 +78,7 @@
           },
           {
             "id": "a2",
-            "label": "プロジェクト立ち上げ8倍高速化を実現",
+            "label": "想定より8倍速くプロジェクトを開始（Accenture の報告）",
             "category": "outcome"
           }
         ],
@@ -76,7 +88,10 @@
     }
   ],
   "status": "draft",
-  "occurred_at": null,
+  "occurred_at": "2020",
   "created_at": "2026-03-05T00:00:00+09:00",
-  "updated_at": "2026-03-05T00:00:00+09:00"
+  "updated_at": "2026-12-02T05:29:26Z",
+  "editorial_notes": [
+    "同じ取り組みの事例が 41b91a91-7553-4c87-a899-decf43f50269 にもある。1件にまとめるかは未決"
+  ]
 }
