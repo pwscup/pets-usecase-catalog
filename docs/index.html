@@ -8,6 +8,7 @@
 <!--
   このページは docs/*.md を読み込んで表示するだけです。本文はここに書かないでください。
   ドキュメントを足したら、下の DOCS に1行足します（docs/howto/write-docs.md）。
+  判断と失敗の記録（docs/knowledge/）は、フォルダの中身から目次を作るので足す必要はありません。
 -->
 <style>
   :root {
@@ -203,9 +204,13 @@
     { path: 'explanation/architecture.md', title: '全体の構成', group: '解説' },
     { path: 'explanation/review-lifecycle.md', title: '事例の作り方とレビューの仕組み', group: '解説' },
     { path: 'explanation/principles.md', title: '設計の原則', group: '解説' },
-    { path: 'explanation/history.md', title: 'これまでの判断と失敗', group: '解説' },
+    { path: 'knowledge/README.md', title: '記録の決まりと探し方', group: '判断と失敗' },
   ];
-  const GROUPS = ['案内', 'チュートリアル', 'ハウツー', 'リファレンス', '解説'];
+  const GROUPS = ['案内', 'チュートリアル', 'ハウツー', 'リファレンス', '解説', '判断と失敗'];
+
+  // 判断と失敗の記録（knowledge/）は、ファイル名の接頭語で並べる。接頭語は scripts/validate-knowledge.ts と同じ
+  const KNOWLEDGE_PREFIXES = { error: 'エラー', uiux: 'UI/UX', data: 'データ', process: '開発プロセス', scope: '範囲', arch: '仕組み' };
+  const REPO = 'pwscup/pets-usecase-catalog';
   const GITHUB_BLOB = 'https://github.com/pwscup/pets-usecase-catalog/blob/develop/';
 
   const hasMarked = typeof window.marked !== 'undefined';
@@ -214,6 +219,7 @@
   // 目次を作る
   function buildToc() {
     const toc = document.getElementById('toc');
+    toc.textContent = '';
     for (const g of GROUPS) {
       const items = DOCS.filter((d) => d.group === g);
       if (!items.length) continue;
@@ -390,9 +396,50 @@
     }
   }
 
+  // knowledge/ のファイル名の一覧を得る。手元（python3 -m http.server）はフォルダの一覧ページから、
+  // raw.githack.com では GitHub の API から読む（ブランチは URL から取る）
+  async function listKnowledgeFiles() {
+    try {
+      const res = await fetch('knowledge/', { cache: 'no-cache' });
+      if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
+        const names = [...(await res.text()).matchAll(/href="([a-z0-9-]+\.md)"/g)].map((m) => m[1]);
+        if (names.length) return names;
+      }
+    } catch (e) { /* 次の方法へ */ }
+    const m = location.pathname.match(new RegExp('/' + REPO + '/([^/]+)/docs/'));
+    const ref = m ? m[1] : 'develop';
+    const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/docs/knowledge?ref=' + encodeURIComponent(ref));
+    if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+    return (await res.json()).map((f) => f.name);
+  }
+
+  async function loadKnowledge() {
+    try {
+      const order = Object.keys(KNOWLEDGE_PREFIXES);
+      const names = (await listKnowledgeFiles())
+        .filter((n) => n !== 'README.md' && order.includes(n.split('-')[0]))
+        .sort((a, b) => order.indexOf(a.split('-')[0]) - order.indexOf(b.split('-')[0]) || a.localeCompare(b));
+      const docs = await Promise.all(names.map(async (n) => {
+        const path = 'knowledge/' + n;
+        let heading = n.replace(/\.md$/, '');
+        try {
+          const first = (await (await fetch(path, { cache: 'no-cache' })).text()).split('\n')[0];
+          if (first.startsWith('# ')) heading = first.slice(2).trim();
+        } catch (e) { /* ファイル名のまま出す */ }
+        return { path, title: KNOWLEDGE_PREFIXES[n.split('-')[0]] + '｜' + heading, group: '判断と失敗' };
+      }));
+      DOCS.push(...docs);
+      buildToc();
+      markCurrent(parseHash().path);
+    } catch (e) {
+      console.warn('knowledge/ の一覧を読めませんでした', e);
+    }
+  }
+
   buildToc();
   window.addEventListener('hashchange', show);
   show();
+  loadKnowledge();
 </script>
 </body>
 </html>

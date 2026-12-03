@@ -16,7 +16,7 @@ flowchart TD
     E --> G["Issue に結果と誤りの率を書く"]
     F --> G
     G --> H{"誤りが多い？"}
-    H -->|"はい"| I["AI レビューの手順を見直す<br>history.md に記録"]
+    H -->|"はい"| I["AI レビューの手順を見直す<br>knowledge/process-review.md に記録"]
 ```
 
 ## 1. 10件を選ぶ
@@ -63,7 +63,7 @@ Issue の最後に、次の表を書いて閉じます。
 | 誤りの種類 | 段階の言い過ぎ 1、取り違え 1 |
 | 誤りの率 | 20% |
 
-誤りの率が続けて高い、または同じ種類の誤りが繰り返すときは、AI レビューの手順（`.claude/agents/case-reviewer.md`・[AI でレビューする](ai-review.md)）を直し、[これまでの判断と失敗](../explanation/history.md)に記録します。
+誤りの率が続けて高い、または同じ種類の誤りが繰り返すときは、AI レビューの手順（`.claude/agents/case-reviewer.md`・[AI でレビューする](ai-review.md)）を直し、[レビューの進め方](../knowledge/process-review.md)に記録します。
 
 ## チェックリスト
 
