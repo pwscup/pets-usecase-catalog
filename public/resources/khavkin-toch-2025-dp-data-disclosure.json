@@ -1,0 +1,33 @@
+{
+  "id": "khavkin-toch-2025-dp-data-disclosure",
+  "title": "Investigating the impact of differential privacy obfuscation on users' data disclosure decisions",
+  "title_ja": "差分プライバシーによる難読化が、利用者のデータ開示の判断に与える影響",
+  "publisher": "テルアビブ大学（Michael Khavkin, Eran Toch）。掲載誌 Decision Support Systems 196, 114474（Elsevier）",
+  "publisher_type": "研究機関・大学",
+  "country": "イスラエル",
+  "kind": "論文",
+  "technology_category": [
+    "differential_privacy"
+  ],
+  "language": [
+    "en"
+  ],
+  "published_at": "2025-06",
+  "url": "https://doi.org/10.1016/j.dss.2025.114474",
+  "links": [
+    {
+      "label": "SSRN（プレプリント）",
+      "url": "https://doi.org/10.2139/ssrn.4853802"
+    },
+    {
+      "label": "テルアビブ大学 研究ポータル（要旨）",
+      "url": "https://cris.tau.ac.il/en/publications/investigating-the-impact-of-differential-privacy-obfuscation-on-u"
+    }
+  ],
+  "description": "データ市場を模したシナリオで、差分プライバシーの保護水準（プライバシー予算 ε）と報酬が、利用者がデータを出すかどうかの判断にどう効くかを調べた。研究1は選択型コンジョイント（588人、米国・英国・インド）、研究2は実際にデータを開示させて報酬を払うオンライン実験（146人）。要旨では、報酬と保護水準が選択に最も強く効き、保護水準を1段階上げると同じ効用を保つのに必要な報酬が60%超減る（段階が上がるほど効果は小さくなる）とされる。",
+  "recommended_for": "データ提供者への報酬と、保護の強さ（ε）の組み合わせを設計したい人",
+  "review_status": "flagged",
+  "note": "要旨・ハイライト・著者ラボの告知のみ確認（出版社のページは本文を取得できず）。「保護水準1→2で62%減」「実際に報酬を払う実験で平均3.1%減」は確認できなかった。ハイライトは「WTA が平均50%減」、ラボの告知は「報酬8%減」と書いており、数字の出どころが複数ある。2026-12-02 の AI レビューで本文を読めず flagged：出版社のページは転送先に届かず、SSRN も取得できなかった。数字の確認は Issue #258",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T10:58:25.000Z"
+}

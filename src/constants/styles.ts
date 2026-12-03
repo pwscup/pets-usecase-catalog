@@ -40,6 +40,7 @@ export const TECHNOLOGY_CATEGORY_COLORS: Record<string, string> = {
 /** レビュー状態ごとの色定義 */
 export const REVIEW_STATUS_COLORS: Record<string, { bg: string; badge: string }> = {
   ai_generated: { bg: 'bg-yellow-500', badge: 'bg-yellow-50 text-yellow-700 ring-1 ring-yellow-300' },
+  ai_reviewed: { bg: 'bg-teal-500', badge: 'bg-teal-50 text-teal-700 ring-1 ring-teal-300' },
   human_reviewed: { bg: 'bg-green-500', badge: 'bg-green-50 text-green-700 ring-1 ring-green-300' },
   flagged: { bg: 'bg-red-500', badge: 'bg-red-50 text-red-700 ring-1 ring-red-300' },
   under_review: { bg: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700 ring-1 ring-blue-300' },

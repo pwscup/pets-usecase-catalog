@@ -1,0 +1,27 @@
+{
+  "id": "acquisti-john-loewenstein-2013-what-is-privacy-worth",
+  "title": "What Is Privacy Worth?",
+  "title_ja": "プライバシーの価値はいくらか",
+  "publisher": "カーネギーメロン大学・ハーバード・ビジネス・スクール（Alessandro Acquisti, Leslie K. John, George Loewenstein）。掲載誌 The Journal of Legal Studies 42(2), 249–274",
+  "publisher_type": "研究機関・大学",
+  "country": "米国",
+  "kind": "論文",
+  "technology_category": [],
+  "language": [
+    "en"
+  ],
+  "published_at": "2013-06",
+  "url": "https://doi.org/10.1086/671754",
+  "links": [
+    {
+      "label": "全文 PDF（カーネギーメロン大学）",
+      "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/WhatPrivacyWorth.pdf"
+    }
+  ],
+  "description": "ショッピングモールで女性の買い物客349人に、謝礼として「匿名の10ドルカード」か「記名の12ドルカード」を渡し、交換するかを見た。匿名カードを先に持った人の52.1%は2ドルを受け取ってもデータを出さなかったが、記名カードを先に持った人で2ドル払って匿名に替えたのは9.7%だった。最初の状態で、プライバシーを選ぶ割合が約5倍違う。",
+  "recommended_for": "データを「出してもらう対価」と「守るために払ってもらう額」を見積もりたい人",
+  "review_status": "ai_reviewed",
+  "note": "全文（PDF）を確認。著者の単純な仮定での試算では、手放す対価と守るために払う額の比は5.47。2026-12-02 に全文 PDF（JSTOR 版）で数字を再確認（AI レビュー）",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T10:58:25.000Z"
+}

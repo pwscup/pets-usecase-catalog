@@ -1,6 +1,6 @@
 # 事例をレビューする
 
-AI が作った事例（`review_status: "ai_generated"`）を、人が出典と照合して `human_reviewed` に上げる手順です。
+AI が作った事例（`review_status` が `ai_generated` か `ai_reviewed`）を、人が出典と照合して `human_reviewed` に上げる手順です。AI が照合して「AIレビュー済み」にする手順は[AI でレビューする](ai-review.md)、AIレビュー済みのものを毎月抜き取って確かめる手順は[AIレビューを抜き取りで確かめる](audit-ai-reviews.md)。
 
 - **実例**：PR #221（複数事例をまとめてレビュー済みに）、Issue #183〜#214（レビューの確認点を1件ずつ Issue にしたもの。ラベル `review-triage`）
 - 状態の意味と、なぜこの仕組みなのかは[事例の作り方とレビューの仕組み](../explanation/review-lifecycle.md)
@@ -10,6 +10,8 @@ AI が作った事例（`review_status: "ai_generated"`）を、人が出典と�
 ```mermaid
 flowchart TD
     A["ai_generated<br>AI が作った"] -->|"着手する"| B["under_review<br>レビュー中"]
+    A -->|"AI が出典と照合<br>引用を記録"| R["ai_reviewed<br>AIレビュー済み"]
+    R -->|"月1回の抜き取りで確認"| C
     A -->|"軽い修正だけで確認できた"| C["human_reviewed<br>レビュー済"]
     B -->|"確認できた"| C
     B -->|"重大な疑義・出典が追えない"| D["flagged<br>要確認"]
@@ -18,6 +20,7 @@ flowchart TD
 | 値 | 画面の表示 | 意味 |
 |---|---|---|
 | `ai_generated` | 黄色「未レビュー」＋注意書き | AI が文献から作り、人の目がまだ入っていない |
+| `ai_reviewed` | 青緑「AIレビュー済み」＋注意書き | AI が出典の本文と照合し、主張ごとの引用を `reviews/` に記録した。人の確認は月1回の抜き取りのみ |
 | `under_review` | 青「レビュー中」 | 誰かがレビュー中（着手の宣言） |
 | `human_reviewed` | 緑「レビュー済」 | 人が出典と照合し、妥当と判断した |
 | `flagged` | 赤「要確認」＋注意書き | 重大な疑義がある、または出典が追えない |

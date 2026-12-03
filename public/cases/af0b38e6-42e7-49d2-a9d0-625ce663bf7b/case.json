@@ -1,6 +1,6 @@
 {
   "id": "af0b38e6-42e7-49d2-a9d0-625ce663bf7b",
-  "title": "Provinzial：保険予測分析の迅速化のための合成データ活用",
+  "title": "Provinzial：保険の商品推薦モデルを合成データで学習し、プライバシーリスクの評価を短縮",
   "region": "国外",
   "domain": "金融",
   "organization": "Statice / Provinzial",
@@ -10,29 +10,44 @@
   "technology_category": [
     "synthetic_data"
   ],
-  "review_status": "ai_generated",
-  "summary": "ドイツの保険会社Provinzialでは、予測分析や「ネクストベストオファー」推薦エンジンのためのMLモデル開発に実データを使用する際、プライバシーリスク評価に長期間を要していた。コンプライアンス対応の負荷がモデル開発のスピードを制約する課題があった。",
-  "value_proposition": "Staticeの合成データを用いてMLモデルを訓練することで、プライバシーリスク評価にかかる時間を3ヶ月短縮し、予測分析モデルの開発を大幅に加速した。保険業界におけるデータ活用とコンプライアンスの両立を実現している。",
-  "privacy_enhancement_method": "合成データ生成による実データの代替",
+  "review_status": "ai_reviewed",
+  "summary": "ドイツの保険会社 Provinzial は、予測分析と、顧客に次に勧める商品を予測する推薦エンジン（next best offer）を機械学習で作ろうとしていた。日本総研の資料によれば、プロジェクトの開始時にすべてのデータ分析の用途を見通せないため利用目的が制限され、データの利活用方法の検討や漏洩リスクの評価に数週間から数か月かかることもあった。",
+  "value_proposition": "Statice の合成データで機械学習モデルを学習した。英国政府の事例集は、プライバシーリスクの評価にかかったはずの3か月以上を削減したと書いている。日本総研の資料（Statice の事例ページを引用）では、評価にかかる時間を最大で3か月短縮し、社内のデータ共有の手順を変えずにデータ入手までの時間を4週間短縮し、有用性の評価で元データの97%を達成したとされる。短縮した期間は、2つの資料で「3か月以上」と「最大で3か月」と食い違っている。",
+  "privacy_enhancement_method": "Statice の合成データ生成ソフトで生成した合成データで、機械学習モデルを学習した。生成の方法と元データの詳細は調査中",
   "safety_assurance_method": "調査中",
-  "utility_evaluation_method": "調査中",
+  "utility_evaluation_method": "日本総研の資料では「合成データを使用して機械学習モデルを学習させ、有用性の評価で元データの97%を達成」とされる。97%が何の指標か、何と比べたかは書かれていない",
   "tags": [
     "Product",
     "CDEI PETs Adoption Guide",
-    "Synthetic Data"
+    "Synthetic Data",
+    "推薦エンジン",
+    "予測分析",
+    "Statice"
   ],
   "sources": [
     {
       "source_type": "web",
       "title": "CDEI PETs Adoption Guide - Repository of Use Cases",
       "url": "https://cdeiuk.github.io/pets-adoption-guide/repository/",
-      "note": "Centre for Data Ethics and Innovation (CDEI) PETs Adoption Guide"
+      "note": "旧 CDEI の PETs Adoption Guide のリポジトリ。英国政府の事例集と同じ文面（2026-12-02 に本文を確認）"
     },
     {
       "source_type": "web",
       "title": "Statice case study",
       "url": "https://www.statice.ai/case-study/provinzial-predictive-analytics-synthetic-insurance-data#get-case-study",
-      "note": "Statice による Provinzial 向け合成データ活用のベンダー事例紹介ページ（フォーム経由で全文PDF）"
+      "note": "Statice の事例ページ。2026-12 時点で開けず、記述の根拠にしていない。数字は日本総研の資料による"
+    },
+    {
+      "source_type": "web",
+      "title": "Repository of Privacy Enhancing Technologies (PETs) Use Cases: Finance and insurance",
+      "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
+      "note": "英国政府の事例集（2024年11月7日公開、事例の追加は2023年6月）。主体、推薦エンジン、「プライバシーリスクの評価にかかったはずの3か月以上を削減」を参照。精度の記述はない"
+    },
+    {
+      "source_type": "pdf",
+      "title": "プライバシー保護合成データの概説と動向（日本総合研究所、2023年6月13日）",
+      "url": "https://www.jri.co.jp/MediaLibrary/file/column/opinion/pdf/14266.pdf",
+      "note": "二次資料（p.15〜16）。2023年4月28日に Statice の事例ページを参照したもの。課題（利用目的の制限、評価に数週間〜数か月）、「最大で3か月短縮」「4週間短縮」「有用性の評価で元データの97%」を参照"
     }
   ],
   "figures": [
@@ -43,27 +58,27 @@
         "nodes": [
           {
             "id": "s1",
-            "label": "保険会社Provinzialの顧客データ",
+            "label": "保険会社 Provinzial の保険データ",
             "category": "source"
           },
           {
             "id": "s2",
-            "label": "実データの利用にはセキュリティ審査が必要",
+            "label": "プライバシーリスクの評価に時間がかかる",
             "category": "constraint"
           },
           {
             "id": "p1",
-            "label": "Staticeの合成データ生成で代替データ作成",
+            "label": "Statice の合成データ生成ソフトで合成データを生成",
             "category": "process"
           },
           {
             "id": "a1",
-            "label": "MLモデル訓練・推薦エンジン開発に活用",
+            "label": "機械学習モデル（next best offer の推薦エンジンなど）の学習に使用",
             "category": "application"
           },
           {
             "id": "a2",
-            "label": "データ準備期間を短縮し予測分析を高速化",
+            "label": "プライバシーリスクの評価にかかる時間を短縮",
             "category": "outcome"
           }
         ],
@@ -72,8 +87,13 @@
       "note": ""
     }
   ],
-  "occurred_at": "2023-06",
+  "occurred_at": null,
   "status": "seed",
   "created_at": "2026-03-21T07:12:31Z",
-  "updated_at": "2026-04-17T00:00:00Z"
+  "updated_at": "2026-12-02T10:49:15Z",
+  "domain_sub": "保険",
+  "editorial_notes": [
+    "同じ取り組みを登録していた fpf-0003（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）",
+    "統合元の fpf-0003 が出典にしていた FPF の PETs リポジトリには、2026-12-02 時点で本事例の記載が見当たらないため、出典から外した"
+  ]
 }

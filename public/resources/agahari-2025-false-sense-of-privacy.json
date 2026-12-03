@@ -1,0 +1,29 @@
+{
+  "id": "agahari-2025-false-sense-of-privacy",
+  "title": "The Importance of Being Earnest: Shedding Light on Johnny's (False) Sense of Privacy",
+  "title_ja": "正直であることの大切さ: 利用者の（誤った）プライバシー感覚",
+  "publisher": "デルフト工科大学・ブラウンシュヴァイク工科大学・マックス・プランク情報学研究所（Wirawan Agahari ほか）。2025 IEEE Symposium on Security and Privacy, pp. 1306–1324",
+  "publisher_type": "研究機関・大学",
+  "country": "国際",
+  "kind": "論文",
+  "technology_category": [
+    "secure_computation"
+  ],
+  "language": [
+    "en"
+  ],
+  "published_at": "2025",
+  "url": "https://doi.org/10.1109/SP61157.2025.00150",
+  "links": [
+    {
+      "label": "MPG.PuRe（書誌）",
+      "url": "https://pure.mpg.de/pubman/faces/ViewItemOverviewPage.jsp?itemId=item_3645050_4"
+    }
+  ],
+  "description": "自分の運転データをデータ市場で売る仮想シナリオで、英国の代表標本1,457人を3群に分けた。市場が全データを持ち買い手に集計だけを渡す方式（基準）、秘密計算（MPC）を名前と説明で示す方式、同じ書き方の架空の技術を示す方式を比べると、MPC も架空の技術も基準より制御感・買い手への信頼・共有意欲を上げ、両者に差はなかった。運営者への信頼はどの群でも変わらず、効果量は小さい。",
+  "recommended_for": "PETs の説明だけで利用者の安心を得ようとしていないか、確かめたい人",
+  "review_status": "flagged",
+  "note": "全文（著者のプレプリント）を確認。共有意欲の平均差は MPC +0.25、架空の技術 +0.19（5段階）、共有意欲の効果量 ω²=0.01。仮想シナリオでの自己申告の意欲で、報酬は全群で同じと伝えている。2026-12-02 の AI レビューで本文を読めず flagged：MPG.PuRe が 403 を返し、プレプリントの公開先も見つからなかった",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T10:58:25.000Z"
+}

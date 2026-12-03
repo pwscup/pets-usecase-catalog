@@ -29,14 +29,13 @@ export default function CaseDetailView({ caseData }: { caseData: Case }) {
     <>
       {/* ===== Header bar (dark navy) ===== */}
       <div className="bg-slate-800 text-white rounded-t-lg">
-        {/* Top row: title + metadata badges */}
-        <div className="flex flex-col md:flex-row md:items-start gap-4 p-5 pb-3">
-          {/* Left: title */}
-          <h1 className="text-xl md:text-2xl font-bold flex-1 leading-snug">
+        {/* Title, then metadata badges below (badges wrap) */}
+        <div className="flex flex-col gap-3 p-5 pb-3">
+          <h1 className="text-xl md:text-2xl font-bold leading-snug">
             {caseData.title}
           </h1>
-          {/* Right: metadata badges */}
-          <div className="flex flex-wrap gap-2 shrink-0">
+          {/* Metadata badges */}
+          <div className="flex flex-wrap gap-2">
             {caseData.review_status && (
               <span
                 className={`rounded-full px-3 py-0.5 text-xs font-medium ${
@@ -46,7 +45,9 @@ export default function CaseDetailView({ caseData }: { caseData: Case }) {
                       ? 'bg-red-500/30 border border-red-400/50 text-red-200'
                       : caseData.review_status === 'under_review'
                         ? 'bg-blue-500/30 border border-blue-400/50 text-blue-200'
-                        : 'bg-yellow-500/30 border border-yellow-400/50 text-yellow-200'
+                        : caseData.review_status === 'ai_reviewed'
+                          ? 'bg-teal-500/30 border border-teal-400/50 text-teal-200'
+                          : 'bg-yellow-500/30 border border-yellow-400/50 text-yellow-200'
                 }`}
                 data-testid="review-status-badge"
               >
@@ -86,6 +87,14 @@ export default function CaseDetailView({ caseData }: { caseData: Case }) {
           <span className="text-yellow-600 text-sm mt-0.5">&#9888;</span>
           <p className="text-xs text-yellow-700">
             このページに表示された内容は、公開情報をもとにAIを用いて整理したもので、人によるレビューがまだ済んでいません。内容の正確性は保証しません。
+          </p>
+        </div>
+      )}
+      {caseData.review_status === 'ai_reviewed' && (
+        <div className="bg-teal-50 border border-t-0 border-teal-200 px-5 py-2.5 flex items-start gap-2" data-testid="review-alert">
+          <span className="text-teal-600 text-sm mt-0.5">&#9432;</span>
+          <p className="text-xs text-teal-800">
+            このページに表示された内容は、公開情報をもとにAIを用いて整理し、AIが出典の本文と照合したものです。人による確認は抜き取りでのみ行っています。内容の正確性は保証しません。
           </p>
         </div>
       )}

@@ -1,38 +1,48 @@
 {
   "id": "41b91a91-7553-4c87-a899-decf43f50269",
-  "title": "Hazy／Accenture：合成データによる金融機関の脆弱顧客識別プロトタイプ開発",
+  "title": "Hazy／Accenture：合成データで銀行の脆弱な顧客を見つける試作品を開発",
   "region": "国外",
   "domain": "金融",
   "organization": "Hazy / Accenture",
   "usecase_category": [
-    "組織内データ共有"
+    "外部分析者活用",
+    "フィージビリティ検証"
   ],
   "technology_category": [
     "synthetic_data"
   ],
-  "review_status": "ai_generated",
-  "summary": "金融機関には脆弱な顧客（高齢者・障害者等）を早期に識別して保護する規制上の義務があるが、実際の顧客データを使ったプロトタイプ開発にはセキュリティ審査や承認プロセスに長い時間がかかり、迅速な開発着手が困難だった。コンプライアンス対応の速度が課題となっていた。",
-  "value_proposition": "Hazyの合成データを用いることで、セキュリティ審査の障壁を大幅に低減し、当初予想の8倍の速さでプロジェクトを開始できた。金融機関の脆弱顧客保護というコンプライアンス要件に対応する識別プロトタイプを、実データを使わずに迅速に構築した。",
-  "privacy_enhancement_method": "合成データ生成による実データの代替",
+  "review_status": "ai_reviewed",
+  "summary": "Accenture は「Fostering Better Finance」プロジェクトで、取引履歴から経済的に弱い立場にある顧客を早く見つけ、早めに支援できるようにするアプリの試作品を、銀行の顧客と一緒に作ろうとしていた。実際の顧客データは機微な情報を含むため、使うとリスクがあり、銀行と一緒に作業するうえでのセキュリティとガバナンスの障壁になる。",
+  "value_proposition": "Hazy の合成データ生成モデルで作った合成データを使い、実際の顧客データで試す前に試作品を作った。英国政府の事例集では、機微な顧客データを使わないことでリスクが下がり、セキュリティとガバナンスの障壁が下がったため、想定より8倍速くプロジェクトを開始できたと Accenture が報告したとされる。「8倍」の基準（想定していた期間）は書かれていない。",
+  "privacy_enhancement_method": "Hazy の合成データ生成モデルで生成した合成データを、実際の顧客データの代わりに試作品の開発に使った。生成の方法と元データの詳細は調査中",
   "safety_assurance_method": "調査中",
   "utility_evaluation_method": "調査中",
   "tags": [
     "Product",
     "CDEI PETs Adoption Guide",
-    "Synthetic Data"
+    "Synthetic Data",
+    "金融弱者",
+    "プロトタイプ開発",
+    "Hazy"
   ],
   "sources": [
     {
       "source_type": "web",
       "title": "CDEI PETs Adoption Guide - Repository of Use Cases",
       "url": "https://cdeiuk.github.io/pets-adoption-guide/repository/",
-      "note": "Centre for Data Ethics and Innovation (CDEI) PETs Adoption Guide"
+      "note": "旧 CDEI の PETs Adoption Guide のリポジトリ。英国政府の事例集と同じ文面（2026-12-02 に本文を確認）"
     },
     {
       "source_type": "web",
       "title": "Hazy case study",
       "url": "https://hazy.com/resources/accenture-unlocks-customer-project-with-synthetic-data",
-      "note": ""
+      "note": "Hazy の事例ページ。2026-12 時点で404のため読めず、記述の根拠にしていない"
+    },
+    {
+      "source_type": "web",
+      "title": "Repository of Privacy Enhancing Technologies (PETs) Use Cases: Finance and insurance",
+      "url": "https://www.gov.uk/guidance/repository-of-privacy-enhancing-technologies-pets-use-cases/finance-and-insurance",
+      "note": "英国政府の事例集（2024年11月7日公開、事例の追加は2023年6月）。主体（Accenture と銀行の顧客）、試作品の目的、障壁が下がった理由、「想定より8倍速く開始」（Accenture の報告）を参照。精度の記述はない"
     }
   ],
   "figures": [
@@ -43,17 +53,17 @@
         "nodes": [
           {
             "id": "s1",
-            "label": "金融機関の顧客データ（高齢者・障害者等）",
+            "label": "銀行顧客の取引データ",
             "category": "source"
           },
           {
             "id": "s2",
-            "label": "セキュリティ審査に数カ月を要する",
+            "label": "実データを使うとセキュリティとガバナンスの障壁になる",
             "category": "constraint"
           },
           {
             "id": "p1",
-            "label": "Hazyの合成データで代替データセットを生成",
+            "label": "Hazy の合成データ生成モデルで合成データを生成",
             "category": "process"
           },
           {
@@ -63,7 +73,7 @@
           },
           {
             "id": "a2",
-            "label": "開発期間を数カ月から数日に短縮",
+            "label": "想定より8倍速くプロジェクトを開始（Accenture の報告）",
             "category": "outcome"
           }
         ],
@@ -72,8 +82,12 @@
       "note": ""
     }
   ],
-  "occurred_at": "2023-06",
+  "occurred_at": null,
   "status": "seed",
   "created_at": "2026-03-21T07:12:31Z",
-  "updated_at": "2026-03-21T07:12:31Z"
+  "updated_at": "2026-12-02T10:49:15Z",
+  "editorial_notes": [
+    "同じ取り組みを登録していた fpf-0002（FPF の PETs リポジトリ由来）をこの事例に統合した（2026-12、#259）",
+    "統合元の fpf-0002 が出典にしていた FPF の PETs リポジトリには、2026-12-02 時点で本事例の記載が見当たらないため、出典から外した"
+  ]
 }

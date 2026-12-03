@@ -1,0 +1,31 @@
+{
+  "id": "tsai-2011-privacy-information-purchasing",
+  "title": "The Effect of Online Privacy Information on Purchasing Behavior: An Experimental Study",
+  "title_ja": "オンラインのプライバシー情報が購買行動に与える影響: 実験研究",
+  "publisher": "カーネギーメロン大学（Janice Y. Tsai, Serge Egelman, Lorrie Faith Cranor, Alessandro Acquisti）。掲載誌 Information Systems Research 22(2), 254–268",
+  "publisher_type": "研究機関・大学",
+  "country": "米国",
+  "kind": "論文",
+  "technology_category": [],
+  "language": [
+    "en"
+  ],
+  "published_at": "2011-06",
+  "url": "https://doi.org/10.1287/isre.1090.0260",
+  "links": [
+    {
+      "label": "ICIS 2007 版（全文 PDF）",
+      "url": "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1177&context=icis2007"
+    },
+    {
+      "label": "報道発表（ScienceDaily）",
+      "url": "https://www.sciencedaily.com/releases/2011/07/110711131601.htm"
+    }
+  ],
+  "description": "買い物の検索結果に、各サイトのプライバシー保護の水準を示すアイコンを表示し、実験室で参加者に自分のお金で商品（電池と性具）を買わせた。保護水準を表示した群では、保護の高いサイトで買う人が増え（電池で47.4%、表示なしの群は5.6%）、一部の消費者は保護の高いサイトで買うために高い価格を払った。",
+  "recommended_for": "保護の水準を「見える化」すると、選ばれ方や価格にどう効くかを知りたい人",
+  "review_status": "flagged",
+  "note": "要旨・報道発表・検索の抜粋を確認。掲載版の本文は未確認。報道発表の「平均59セント多く払った」は電池の購入で、別の段階の実験の値。作業論文の版では電池の上乗せは約0.63ドル（商品価格の3〜5%）とされる。2026-12-02 の AI レビューで本文を読めず flagged：ICIS 2007 版の PDF（AIS eLibrary）が 403 を返した。description の数字は要旨・報道発表・検索の抜粋による",
+  "created_at": "2026-12-02T03:00:00.000Z",
+  "updated_at": "2026-12-02T10:58:25.000Z"
+}
