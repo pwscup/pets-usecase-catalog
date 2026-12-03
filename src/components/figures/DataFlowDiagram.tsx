@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { DataFlowData } from '../../types'
 
 interface DataFlowDiagramProps {
@@ -40,33 +41,17 @@ export default function DataFlowDiagram({ data, icons }: DataFlowDiagramProps) {
   }))
 
   return (
-    <div
-      className="grid items-stretch gap-0"
-      style={{ gridTemplateColumns: '1fr auto 1fr auto 1fr' }}
-    >
+    <div className="flex flex-col" data-testid="data-flow-diagram">
       {columns.map((col, i) => (
-        <>
-          {/* Column card */}
-          <div key={col.key} className={`rounded-lg ${col.bgClass} p-4 flex flex-col`}>
-            {/* Icon area — fixed height */}
-            <div className="h-12 flex items-center justify-center">
-              <span className="text-2xl">{col.icon}</span>
-            </div>
-
-            {/* Arrow label — fixed height */}
-            <div className="h-10 flex items-center">
-              <div className={`${col.arrowClass} text-white text-xs font-bold px-4 py-1.5 text-center w-full whitespace-nowrap`}
-                style={{
-                  clipPath: 'polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 10% 50%)',
-                  paddingLeft: i === 0 ? '12px' : '20px',
-                }}
-              >
+        <Fragment key={col.key}>
+          <section className={`rounded-lg ${col.bgClass} p-4`} aria-label={col.label}>
+            <div className="flex items-center gap-3">
+              <span className="text-2xl" aria-hidden="true">{col.icon}</span>
+              <span className={`${col.arrowClass} text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap`}>
                 {col.label}
-              </div>
+              </span>
             </div>
-
-            {/* Node items — fixed min height */}
-            <ul className="space-y-2 flex-1 min-h-[120px] mt-2">
+            <ul className="space-y-2 mt-3">
               {col.nodes.map((node) => (
                 <li key={node.id} className="flex items-start gap-2 text-sm">
                   <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${col.arrowClass}`} />
@@ -74,13 +59,12 @@ export default function DataFlowDiagram({ data, icons }: DataFlowDiagramProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
 
-          {/* Arrow connector between columns */}
           {i < columns.length - 1 && (
-            <div key={`arrow-${col.key}`} className="flex items-center px-1 text-gray-400 text-lg font-bold">▶</div>
+            <div className="flex justify-center py-1 text-gray-400 text-lg leading-none" aria-hidden="true">▼</div>
           )}
-        </>
+        </Fragment>
       ))}
     </div>
   )
