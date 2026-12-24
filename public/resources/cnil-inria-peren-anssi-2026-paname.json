@@ -1,0 +1,36 @@
+{
+  "id": "cnil-inria-peren-anssi-2026-paname",
+  "title": "The CNIL, Inria, PEReN, and ANSSI publish PANAME, the open-source library for assessing the privacy of AI models",
+  "title_ja": "CNIL・Inria・PEReN・ANSSI が、AI モデルのプライバシーを評価するオープンソースのライブラリ PANAME を公開",
+  "publisher": "CNIL（仏データ保護機関）・Inria・PEReN・ANSSI",
+  "publisher_type": "政府・規制当局",
+  "country": "フランス",
+  "kind": "ツール・ライブラリ",
+  "technology_category": [],
+  "language": [
+    "en",
+    "fr"
+  ],
+  "published_at": "2026-12-09",
+  "url": "https://cnil.fr/en/paname",
+  "links": [
+    {
+      "label": "発表（フランス語版）",
+      "url": "https://cnil.fr/fr/paname"
+    },
+    {
+      "label": "ライブラリのリポジトリ（GitHub）",
+      "url": "https://github.com/paname-lib"
+    },
+    {
+      "label": "論文（arXiv 2612.07943）",
+      "url": "https://arxiv.org/abs/2612.07943"
+    }
+  ],
+  "description": "AI モデルが学習データを記憶し、個人データを漏らすリスクを監査する Python のライブラリ PANAME（Privacy AuditiNg of Ai ModEls）の初版の発表。メンバーシップ推論やデータ再構成などの抽出攻撃を実装し、モデルへの接続、データセットの用意、抽出の実行、リスク指標の計算、報告書の作成という監査の5段階を標準化している。公開前に約30の企業が試した。監査で漏れが見つからなくても、漏洩のリスクがないとは言い切れないと発表は断っている。",
+  "recommended_for": "個人データで学習した AI モデルを、GDPR の適用外（匿名）と言えるか確かめる抽出テストを用意したい人",
+  "review_status": "ai_reviewed",
+  "note": "CNIL の発表（英語版・フランス語版）と arXiv の論文の要旨ページを確認（2026-12-24）。発表ページの日付は2026年12月9日、公表の場は12月7日の INESIA のイベント。論文の v1 は2026年12月4日投稿。GitHub のリポジトリはこの環境から開けず（403）、ライセンスや中身は確かめていない",
+  "created_at": "2026-12-24T14:35:22.000Z",
+  "updated_at": "2026-12-24T14:35:22.000Z"
+}
