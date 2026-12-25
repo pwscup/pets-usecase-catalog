@@ -37,7 +37,12 @@ flowchart TD
 3. 指摘を反映する
 4. 結果に応じて `review_status` を `ai_reviewed` か `flagged` にし、`updated_at` を更新する
 5. レビュー結果を `reviews/cases/<事例ID>.md` に保存する（形は下）
-6. `npx tsx scripts/validate-cases.ts` を通し、`develop` 向けに PR を出す。束の Issue（#247 のサブ Issue）があれば番号を書く
+6. 記録した引用が出典の本文にそのまま含まれるかを、スクリプトで確かめる。出典の本文は手順2で保存したファイル（HTML かテキスト。PDF は `pdftotext -layout` したもの）を渡す。見つからない引用は本文を開いて直す。PDF の段組みで行が割れた箇所は目で照合し、記録にそう書く
+   ```bash
+   npx tsx scripts/verify-review-quotes.ts reviews/cases/<事例ID>.md --source <保存した本文> [--source <別の出典>]
+   ```
+   出典ごとの一致件数も出る。0件の出典は、エラーページを保存していないか確かめる
+7. `npx tsx scripts/validate-cases.ts` を通し、`develop` 向けに PR を出す。束の Issue（#247 のサブ Issue）があれば番号を書く
 
 ## 手順（参考資料）
 
@@ -45,6 +50,7 @@ flowchart TD
 
 - `public/resources/<id>.json` の `description`・`recommended_for`・`published_at` を、資料の本文と照合する
 - 主張ごとに引用を記録し、`reviews/resources/<id>.md` に保存する
+- 事例と同じく `scripts/verify-review-quotes.ts` で引用を照合する
 - 条件を満たせば `review_status` を `ai_reviewed`、満たせなければ `flagged` にする
 
 ## 記録の形（reviews/）
@@ -74,6 +80,7 @@ flowchart TD
 
 - [ ] 出典の本文を読んだ（読めなかった出典はそう書いた）
 - [ ] 主張ごとの引用を記録した
+- [ ] `scripts/verify-review-quotes.ts` で引用が本文に見つかった（見つからないものは目で照合した）
 - [ ] 引用で裏付けられない主張を削るか弱めた
 - [ ] `review_status` を `ai_reviewed` か `flagged` にした（`human_reviewed` にしていない）
 - [ ] `reviews/` に記録を保存した
@@ -85,3 +92,5 @@ flowchart TD
 | 出典が開けない | ホストの制限・ボット対策 | `curl` を試す。だめなら別の一次資料を探す。見つからなければ `flagged` |
 | 検索結果には書いてあるのに本文に見つからない | 検索の要約が別の資料の内容を混ぜている | 本文にないものは裏付けなしとして扱う |
 | 出典の表現が弱い（「目指す」「検討」） | 記載が言い過ぎ | 記載を出典の強さまで弱める |
+| 照合スクリプトで、ある出典の一致が0件 | 取得に失敗し、エラーページ（503 など）を保存した | `curl -w "%{http_code}"` で状態を見て取り直す。取れなければ、その出典は読めなかったものとして扱う |
+| `human_reviewed` にしようとして止められた | `.claude/hooks/guard-human-reviewed.mjs` が止めた | 正しい動き。AI は `ai_reviewed` まで。人が照合したら、人が書き換える（[事例をレビューする](review-case.md)） |

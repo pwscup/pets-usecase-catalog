@@ -1,6 +1,23 @@
 # レビューの進め方
 
-キーワード：review_status, 未レビュー, AIレビュー済み, ai_reviewed, human_reviewed, 抜き取り, case-reviewer
+キーワード：review_status, 未レビュー, AIレビュー済み, ai_reviewed, human_reviewed, 抜き取り, case-reviewer, フック, hooks, 引用の照合, verify-review-quotes, check-published-site
+
+## 2026-12 文章で守っていた決まりのうち3つを、フックとスクリプトに移した
+
+- **決めたこと**：次の3つを、Claude Code のフックとスクリプトで確かめるようにした
+  - AI が `human_reviewed` を書かない（`.claude/hooks/guard-human-reviewed.mjs`）
+  - コミットの前に検査3種を流す（`.claude/hooks/pre-commit-validate.sh`）
+  - レビュー記録の引用が出典の本文にある（`scripts/verify-review-quotes.ts`）
+
+  あわせて、本番に出したあとの表示確認もスクリプトにした（`scripts/check-published-site.ts`）
+- **なぜ**：どれも CLAUDE.md や手順書に書いてあったのに、守るかどうかは毎回の注意に頼っていた。引用の照合は、レビューのたびに AI がその場で Python を書いて済ませていた。公開後の確認は、あるときは環境の制限で飛ばし、あるときは手書きの Playwright で済ませていて、やり方がそろっていなかった
+- **どうした**：
+  - human_reviewed のガードは、書き込みの前後で `human_reviewed` の数が増えるときだけ止める。下げる書き込みと、人が付けた事例で周りの文を直す書き込みは止めない。これは事故を防ぐ柵で、権限の境界ではない
+  - 作った当日、このガードが docs を直す Bash コマンドを止めた。文面に `public/cases` と `human_reviewed` が両方あり、ファイルへの書き込みもあったため。Bash の判定は文字の形でしか見られない。docs は Edit で直すことにし、回避の書き方は足さなかった
+  - 照合スクリプトを最初に試したとき、Nature が 503 を返し、保存した本文はエラーページだった。スクリプトは「30件中0件一致」とだけ報告し、取得の失敗と引用の誤りを見分けられなかった。出典ごとの一致件数を出し、0件の出典には取得の失敗を疑うよう書くようにした
+  - フックを settings.json に書いた直後、ガードは動いたのに、コミット前の検査は動かなかった。壊れたファイルを置いて `git commit --dry-run` を試すと、止まらずに通った。settings.json をもう一度書き直したあとは止まった。片方だけ読み込まれた原因は、突き止められていない。フックを足したら、わざと落ちる状態で1回試す
+  - 照合では、空白をすべて除き、引用符とダッシュを統一してから比べる。PDF の段組みで行が割れた箇所は、まだ目で見る必要がある
+- **今の決まり**：引用の照合が通るまで `ai_reviewed` にしない（[AI でレビューする](../howto/ai-review.md)）。本番に出したら `check-published-site.ts` を流し、目でも1回開く（[本番に出す](../howto/release.md)）。フックの一覧は[コマンド](../reference/commands.md)
 
 ## 2026-12 「AIレビュー済み」を設け、人のレビューは月1回の抜き取りにした
 
