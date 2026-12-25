@@ -13,7 +13,8 @@
 | 初めて一通り体験する | `docs/tutorial/` |
 | 決まった作業のやり方（事例の追加・レビュー・リリースなど） | `docs/howto/` |
 | 正確な値（case.json の項目、コマンド、URL、環境） | `docs/reference/` |
-| 仕組みと理由、これまでの判断と失敗 | `docs/explanation/`（判断の記録は `docs/explanation/history.md`） |
+| 仕組みと理由 | `docs/explanation/` |
+| これまでの判断と失敗（話題ごと、接頭語で探す） | `docs/knowledge/`（決まりは `docs/knowledge/README.md`） |
 | 用語 | `docs/glossary.md` |
 
 ## 守ること
@@ -26,8 +27,8 @@
 5. **画面**：本文の文言は出典に基づく。技術名をタイトルに入れない。summary は課題、value_proposition は解決と成果
 6. **ドキュメントも一緒に直す**：仕様を変えたら同じ PR で `docs/` を直す。食い違ったらコードが正
 7. **原本は Markdown**：本文は `docs/*.md` にだけ書く。`docs/index.html` と `docs/slides.html` は表示するだけで本文を持たない
-8. **判断と失敗は記録する**：`docs/explanation/history.md` の先頭に足す
-9. **確認してから PR**：`npx tsx scripts/validate-cases.ts`・`npx tsx scripts/validate-resources.ts`・`npm run test`・`npm run build` を通す
+8. **判断と失敗は記録する**：`docs/knowledge/<接頭語>-<話題>.md` に足す。作業の前に関係する接頭語（`error`・`uiux`・`data`・`process`・`scope`・`arch`）のファイルを読む → [`docs/knowledge/README.md`](docs/knowledge/README.md)
+9. **確認してから PR**：`npx tsx scripts/validate-cases.ts`・`npx tsx scripts/validate-resources.ts`・`npx tsx scripts/validate-knowledge.ts`・`npm run test`・`npm run build` を通す
 
 ## よく使うコマンド
 

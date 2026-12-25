@@ -24,6 +24,9 @@ jobs:
       - name: Validate resources
         run: npx tsx scripts/validate-resources.ts
 
+      - name: Validate knowledge records
+        run: npx tsx scripts/validate-knowledge.ts
+
       - name: Type check
         run: npx tsc -b --noEmit
 

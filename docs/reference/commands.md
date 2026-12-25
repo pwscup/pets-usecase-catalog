@@ -23,6 +23,7 @@
 |---|---|
 | `npx tsx scripts/validate-cases.ts` | case.json の検査（CI と同じ） |
 | `npx tsx scripts/validate-resources.ts` | 参考資料の検査（CI と同じ） |
+| `npx tsx scripts/validate-knowledge.ts` | 判断と失敗の記録（`docs/knowledge/`）の検査（CI と同じ） |
 | `npx tsx scripts/sample-ai-reviewed.ts --month YYYY-MM` | AIレビュー済みから抜き取り確認の対象を10件選ぶ（`--count` で件数を変更） |
 | `npx tsc -b --noEmit` | 型チェックだけ |
 | `npx playwright install --with-deps chromium` | E2E 用のブラウザを入れる |
@@ -34,6 +35,7 @@
 ```bash
 npx tsx scripts/validate-cases.ts
 npx tsx scripts/validate-resources.ts
+npx tsx scripts/validate-knowledge.ts
 npm run test
 npm run build
 ```
