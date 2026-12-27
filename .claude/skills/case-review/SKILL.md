@@ -199,7 +199,15 @@ summary・value_proposition の事実を述べた文、数値、組織名・関�
 | 根拠不足が多い | `flagged` | 出典の本文を読めない、引用で裏付けられない主張が残る |
 | 事例として不適切 | `flagged`（別途削除議論） | 事例自体の妥当性に疑義あり |
 
-レビュー結果（「source確認結果」と「主張ごとの根拠」を含む）は `reviews/cases/{事例ID}.md` に保存する。先頭に `- レビュー日時: {ISO8601, UTC}` と `- レビュー: case-reviewer（AI）` を書く。月1回の抜き取り確認で、人がこの記録と出典を突き合わせる（`docs/howto/audit-ai-reviews.md`）。
+レビュー結果（「source確認結果」と「主張ごとの根拠」を含む）は `reviews/cases/{事例ID}.md` に保存する。先頭に `- レビュー日時: {ISO8601, UTC}` と `- レビュー: case-reviewer（AI）` を書く。
+
+保存したら、引用が出典の本文にそのまま含まれるかを確かめる。手順2で保存した本文を全部渡す。見つからない引用は本文を開き直して直す。直せないもの（PDF の行割れなど）は目で照合し、記録にそう書く。照合が通るまで `ai_reviewed` にしない。
+
+```bash
+npx tsx scripts/verify-review-quotes.ts reviews/cases/{事例ID}.md --source <保存した本文> [--source ...]
+```
+
+`human_reviewed` への書き込みは `.claude/hooks/guard-human-reviewed.mjs` が止める。止められても回避しない。月1回の抜き取り確認で、人がこの記録と出典を突き合わせる（`docs/howto/audit-ai-reviews.md`）。
 
 昇格する場合は同時に `updated_at` を現在時刻（ISO8601, UTC）に更新する必要がある旨を明記する。
 

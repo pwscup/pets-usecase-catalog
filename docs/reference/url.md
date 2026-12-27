@@ -6,7 +6,7 @@
 
 | URL | 画面 | 中身 |
 |---|---|---|
-| `#/` | 一覧 | 検索・フィルタ・並べ替え・集計・ページ送り |
+| `#/` | 一覧 | 新着記事・検索・フィルタ・並べ替え・集計・ページ送り |
 | `#/cases/<id>` | 詳細 | 課題・価値・技術情報・出典・図 |
 | `#/cases/<id>/edit` | 編集 | フォーム・レビュー状況・AI アシスト・プレビュー・GitHub で提出 |
 | `#/cases/new` | 新規作成 | フォーム・AI アシスト・プレビュー・GitHub で提出 |
@@ -27,6 +27,7 @@
 | `usecase_category` | カンマ区切り | `usecase_category=公的利用` |
 | `technology_category` | カンマ区切り | `technology_category=secure_computation` |
 | `review_status` | カンマ区切り | `review_status=human_reviewed` |
+| `recent` | `1` で新着記事だけ（`updated_at` が、閲覧者の現地時間で今日から7日前の0時以降）。一覧の「新着記事」ボタンで切り替わる | `recent=1` |
 | `sortBy` | `updated_at_desc`（既定。URL には出ない）・`updated_at_asc`・`title`・`domain` | `sortBy=title` |
 | `page` | ページ番号（1ページ12件。1のときは URL に出ない） | `page=2` |
 

@@ -1,5 +1,5 @@
 import type { Case } from '../types'
-import { applyFilters, applySorting, collectFilterOptions, parseFiltersFromParams, filtersToParams, ITEMS_PER_PAGE, type FilterState } from '../hooks/useFilter'
+import { applyFilters, applySorting, collectFilterOptions, parseFiltersFromParams, filtersToParams, isRecent, ITEMS_PER_PAGE, type FilterState } from '../hooks/useFilter'
 
 function makeCase(overrides: Partial<Case> = {}): Case {
   return {
@@ -34,11 +34,56 @@ function defaultFilters(overrides: Partial<FilterState> = {}): FilterState {
     usecase_category: [],
     technology_category: [],
     review_status: [],
+    recentOnly: false,
     sortBy: 'updated_at_desc',
     page: 1,
     ...overrides,
   }
 }
+
+describe('useFilter - recentOnly', () => {
+  // 実行環境のタイムゾーンに左右されないよう、現地時間で組み立てる
+  const now = new Date(2026, 2, 10, 15, 30)
+  const boundary = new Date(2026, 2, 3, 0, 0, 0, 0)
+  const beforeBoundary = new Date(boundary.getTime() - 1)
+
+  it('今日から7日前の0時ちょうどは含み、その直前は含まない', () => {
+    expect(isRecent(boundary.toISOString(), now)).toBe(true)
+    expect(isRecent(beforeBoundary.toISOString(), now)).toBe(false)
+  })
+
+  it('Z と +09:00 の表記が違っても、同じ時刻なら同じ判定になる', () => {
+    // +09:00 の表記に直した文字列
+    const toJst = (d: Date) => new Date(d.getTime() + 9 * 3600_000).toISOString().replace('Z', '+09:00')
+    expect(isRecent(toJst(boundary), now)).toBe(true)
+    expect(isRecent(toJst(beforeBoundary), now)).toBe(false)
+  })
+
+  it('日付として読めない値は含まない', () => {
+    expect(isRecent('調査中', now)).toBe(false)
+  })
+
+  it('recentOnly が true のときだけ絞り込み、他のフィルタとは AND になる', () => {
+    const cases = [
+      makeCase({ id: 'new-domestic', region: '国内', updated_at: now.toISOString() }),
+      makeCase({ id: 'new-overseas', region: '国外', updated_at: boundary.toISOString() }),
+      makeCase({ id: 'old', region: '国内', updated_at: beforeBoundary.toISOString() }),
+    ]
+    const ids = (overrides: Partial<FilterState>) =>
+      applyFilters(cases, defaultFilters(overrides), now).map((c) => c.id)
+
+    expect(ids({})).toEqual(['new-domestic', 'new-overseas', 'old'])
+    expect(ids({ recentOnly: true })).toEqual(['new-domestic', 'new-overseas'])
+    expect(ids({ recentOnly: true, region: ['国内'] })).toEqual(['new-domestic'])
+  })
+
+  it('URL の recent=1 と相互に変換できる', () => {
+    expect(parseFiltersFromParams(new URLSearchParams('recent=1')).recentOnly).toBe(true)
+    expect(parseFiltersFromParams(new URLSearchParams()).recentOnly).toBe(false)
+    expect(filtersToParams(defaultFilters({ recentOnly: true })).get('recent')).toBe('1')
+    expect(filtersToParams(defaultFilters()).has('recent')).toBe(false)
+  })
+})
 
 const testCases: Case[] = [
   makeCase({

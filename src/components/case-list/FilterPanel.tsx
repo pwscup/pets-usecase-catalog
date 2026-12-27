@@ -1,13 +1,13 @@
 import { useState, useCallback, useMemo } from 'react'
 import type { Case } from '../../types'
-import type { FilterState } from '../../hooks/useFilter'
+import type { ArrayFilterKey, FilterState } from '../../hooks/useFilter'
 import { TECHNOLOGY_CATEGORY_LABELS, REVIEW_STATUS_LABELS } from '../../constants/categories'
 
 interface FilterPanelProps {
   filters: FilterState
   filterOptions: Record<string, string[]>
   filteredCases: Case[]
-  onToggle: (key: keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>, value: string) => void
+  onToggle: (key: ArrayFilterKey, value: string) => void
   onClear: () => void
 }
 
@@ -32,7 +32,7 @@ const LABEL_MAPS: Record<string, Record<string, string>> = {
   review_status: REVIEW_STATUS_LABELS,
 }
 
-const filterSections: { key: keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>; label: string }[] = [
+const filterSections: { key: ArrayFilterKey; label: string }[] = [
   { key: 'technology_category', label: '技術カテゴリ' },
   { key: 'region', label: '地域' },
   { key: 'domain', label: '分野' },
@@ -60,7 +60,7 @@ export default function FilterPanel({ filters, filterOptions, filteredCases, onT
     filters.review_status.length > 0
 
   const handleMobileToggle = useCallback(
-    (key: keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>, value: string) => {
+    (key: ArrayFilterKey, value: string) => {
       onToggle(key, value)
       setIsOpen(false)
     },
@@ -73,7 +73,7 @@ export default function FilterPanel({ filters, filterOptions, filteredCases, onT
   }, [onClear])
 
   const renderContent = (
-    toggleFn: (key: keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>, value: string) => void,
+    toggleFn: (key: ArrayFilterKey, value: string) => void,
     clearFn: () => void,
   ) => (
     <div className="space-y-4">

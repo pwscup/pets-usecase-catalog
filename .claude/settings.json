@@ -1,3 +1,28 @@
 {
-  "language": "japanese"
+  "language": "japanese",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-human-reviewed.mjs\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-validate.sh\"",
+            "timeout": 120,
+            "statusMessage": "コミット前の検査（validate 3種）"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -4,6 +4,7 @@ import CaseCard from '../components/case-list/CaseCard'
 import SearchBar from '../components/case-list/SearchBar'
 import FilterPanel from '../components/case-list/FilterPanel'
 import SortSelect from '../components/case-list/SortSelect'
+import RecentCasesButton from '../components/case-list/RecentCasesButton'
 import SummaryPanel from '../components/case-list/SummaryPanel'
 import ActiveFilterBadges from '../components/case-list/ActiveFilterBadges'
 import Pagination from '../components/case-list/Pagination'
@@ -14,10 +15,12 @@ export default function CaseListPage() {
     filters,
     setQuery,
     toggleFilter,
+    toggleRecentOnly,
     clearFilters,
     setSortBy,
     setPage,
     filteredCases,
+    recentCount,
     paginatedCases,
     totalPages,
     filterOptions,
@@ -41,11 +44,15 @@ export default function CaseListPage() {
     filters.usecase_category.length > 0 ||
     filters.technology_category.length > 0 ||
     filters.review_status.length > 0 ||
+    filters.recentOnly ||
     filters.query !== ''
 
   return (
     <div>
-      {/* Summary area - primary first view */}
+      {/* まず見るもの：直近1週間の新着 */}
+      <RecentCasesButton count={recentCount} active={filters.recentOnly} onToggle={toggleRecentOnly} />
+
+      {/* Summary area */}
       <SummaryPanel filteredCases={filteredCases} totalCases={cases.length} filters={filters} onToggleFilter={toggleFilter} />
 
       {/* Toolbar: count + search + sort in one row */}
@@ -64,7 +71,8 @@ export default function CaseListPage() {
       {/* Active filter badges */}
       <ActiveFilterBadges filters={filters} onToggleFilter={toggleFilter} onClearFilters={clearFilters} />
 
-      <div className="flex gap-6">
+      {/* スマホはフィルタを上に積み、md以上はサイドバーとして横に並べる */}
+      <div className="flex flex-col md:flex-row md:gap-6">
         <FilterPanel
           filters={filters}
           filterOptions={filterOptions}

@@ -6,11 +6,14 @@
 |---|---|---|---|
 | 手元（開発） | `npm run dev` → `http://localhost:5173` | 作業中のアプリ | ファイルを保存するたび |
 | 手元（本番と同じ形） | `npm run build && npm run preview` → `http://localhost:4173` | `dist/` | 実行したとき |
-| 本番 | GitHub Pages（リポジトリの Settings → Pages に URL） | `dist/`（アプリと `public/cases/`） | `main` に push されたとき |
+| 本番 | GitHub Pages（リポジトリの Settings → Pages に URL）／ Cloudflare Pages https://pets-usecase-catalog.pages.dev | `dist/`（アプリと `public/cases/`） | `main` に push されたとき |
+| テスト（develop） | https://develop.pets-usecase-catalog.pages.dev （Cloudflare Pages プレビュー） | `develop` の `dist/` | `develop` に push されたとき |
+| テスト（作業ブランチ／PR） | ブランチ名の Cloudflare Pages プレビューURL | 作業ブランチの `dist/` | 作業ブランチに push されたとき |
 | ドキュメント | https://raw.githack.com/pwscup/pets-usecase-catalog/develop/docs/index.html（raw.githack.com 経由） | `develop` の `docs/` | `develop` に push されてから数分後 |
 | ドキュメント（手元） | `python3 -m http.server 8000` → `http://localhost:8000/docs/index.html` | 作業中の `docs/` | 実行したとき |
 
-- 開発用の確認環境は、ドキュメントの閲覧（raw.githack.com）だけです。`develop` のアプリの画面を確認する環境や、PR ごとのプレビューはありません
+- 開発用の確認環境は Cloudflare Pages のプレビューです。`develop` は https://develop.pets-usecase-catalog.pages.dev 、作業ブランチはブランチ名のプレビューURLで確認できます（公開環境です）
+- 作業の流れ: `develop` から作業ブランチを切る → PR は `develop` 向け → プレビューと CI でテストする → `develop` にマージ → develop プレビューで確認 → `develop` → `main` の PR で本番に反映する
 - 本番に出るのは `dist/` だけです。`docs/` と `CLAUDE.md` は本番に出ません
 
 ## ブランチ
@@ -19,7 +22,9 @@
 flowchart TD
     F["作業ブランチ<br>feature-&lt;Issue番号&gt;-&lt;キーワード&gt;"] -->|"PR"| D["develop<br>開発のベース"]
     D -->|"PR（管理者）"| M["main<br>本番"]
-    M -->|"自動"| P["GitHub Pages"]
+    M -->|"自動"| P["GitHub Pages / Cloudflare Pages 本番"]
+    D -->|"自動"| T["Cloudflare Pages develop プレビュー"]
+    F -->|"自動"| T2["Cloudflare Pages ブランチプレビュー"]
 ```
 
 | ブランチ | 役割 | 直接コミット |
