@@ -64,7 +64,8 @@ export default function CaseListPage() {
       {/* Active filter badges */}
       <ActiveFilterBadges filters={filters} onToggleFilter={toggleFilter} onClearFilters={clearFilters} />
 
-      <div className="flex gap-6">
+      {/* スマホはフィルタを上に積み、md以上はサイドバーとして横に並べる */}
+      <div className="flex flex-col md:flex-row md:gap-6">
         <FilterPanel
           filters={filters}
           filterOptions={filterOptions}
