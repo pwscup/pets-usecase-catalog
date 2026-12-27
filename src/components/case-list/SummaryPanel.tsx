@@ -111,7 +111,7 @@ export default function SummaryPanel({ filteredCases, totalCases, filters, onTog
         <div className="hidden sm:block w-px h-8 bg-gray-200" />
 
         {/* Region bar + labels */}
-        <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="flex items-center gap-3 w-full sm:w-auto sm:flex-1 min-w-0">
           {/* Mini stacked bar for region */}
           <div className="flex h-5 flex-1 max-w-48 rounded-full overflow-hidden bg-gray-100">
             {regionItems.map((r) => (
@@ -126,7 +126,7 @@ export default function SummaryPanel({ filteredCases, totalCases, filters, onTog
             ))}
           </div>
           {/* Region labels */}
-          <div className="flex gap-1">
+          <div className="flex gap-1 shrink-0 whitespace-nowrap">
             {regionItems.map((r) => {
               const isActive = filters.region.includes(r.label)
               return (
