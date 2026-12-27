@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import CaseListPage from '../pages/CaseListPage'
 import { useCases } from '../context/CaseContext'
@@ -61,6 +61,49 @@ vi.mock('../context/CaseContext', async () => {
 const mockedUseCases = vi.mocked(useCases)
 
 describe('CaseListPage', () => {
+  it('「新着記事」を押すと新着だけになり、もう一度押すと全件に戻る', () => {
+    mockedUseCases.mockReturnValue({
+      cases: [{ ...mockCases[0], updated_at: new Date().toISOString() }, mockCases[1]],
+      loading: false,
+      error: null,
+    })
+
+    render(
+      <MemoryRouter>
+        <CaseListPage />
+      </MemoryRouter>,
+    )
+
+    const button = screen.getByRole('button', { name: '新着記事 1件' })
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('テストケース1')).toBeInTheDocument()
+    expect(screen.queryByText('テストケース2')).not.toBeInTheDocument()
+
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByText('テストケース2')).toBeInTheDocument()
+  })
+
+  it('新着が0件でもボタンが出て、?recent=1 で開くと絞り込まれている', () => {
+    mockedUseCases.mockReturnValue({
+      cases: mockCases.map((c) => ({ ...c, updated_at: '2020-01-01T00:00:00Z' })),
+      loading: false,
+      error: null,
+    })
+
+    render(
+      <MemoryRouter initialEntries={['/?recent=1']}>
+        <CaseListPage />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('button', { name: /新着記事 0件/ })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('条件に一致するユースケースがありません。')).toBeInTheDocument()
+  })
+
   it('ローディング中に「読み込み中」が表示される', () => {
     mockedUseCases.mockReturnValue({
       cases: [],

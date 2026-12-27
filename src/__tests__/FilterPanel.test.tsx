@@ -11,6 +11,7 @@ const defaultFilters: FilterState = {
   usecase_category: [],
   technology_category: [],
   review_status: [],
+  recentOnly: false,
   sortBy: 'updated_at_desc',
   page: 1,
 }
