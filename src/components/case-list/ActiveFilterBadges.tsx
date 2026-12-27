@@ -1,7 +1,5 @@
-import type { FilterState } from '../../hooks/useFilter'
+import type { ArrayFilterKey as FilterKey, FilterState } from '../../hooks/useFilter'
 import { TECHNOLOGY_CATEGORY_LABELS, REVIEW_STATUS_LABELS } from '../../constants/categories'
-
-type FilterKey = keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>
 
 interface ActiveFilterBadgesProps {
   filters: FilterState

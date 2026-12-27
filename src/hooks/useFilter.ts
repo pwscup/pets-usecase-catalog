@@ -4,29 +4,8 @@ import type { Case } from '../types'
 
 export const ITEMS_PER_PAGE = 12
 
-export interface FilterState {
-  query: string
-  region: string[]
-  domain: string[]
-  usecase_category: string[]
-  technology_category: string[]
-  review_status: string[]
-  sortBy: 'title' | 'updated_at_desc' | 'updated_at_asc' | 'domain'
-  page: number
-}
-
-export interface UseFilterResult {
-  filters: FilterState
-  setQuery: (q: string) => void
-  toggleFilter: (key: keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>, value: string) => void
-  clearFilters: () => void
-  setSortBy: (sort: FilterState['sortBy']) => void
-  setPage: (page: number) => void
-  filteredCases: Case[]
-  paginatedCases: Case[]
-  totalPages: number
-  filterOptions: Record<string, string[]>
-}
+/** 「新着記事」とみなす日数（今日からこの日数前の0時以降） */
+export const RECENT_DAYS = 7
 
 const ARRAY_FILTER_KEYS = [
   'region',
@@ -36,6 +15,38 @@ const ARRAY_FILTER_KEYS = [
   'review_status',
 ] as const
 
+/** 複数の値を選べるフィルタの項目 */
+export type ArrayFilterKey = (typeof ARRAY_FILTER_KEYS)[number]
+
+export interface FilterState {
+  query: string
+  region: string[]
+  domain: string[]
+  usecase_category: string[]
+  technology_category: string[]
+  review_status: string[]
+  /** 直近1週間以内に更新された事例だけに絞る（URL では recent=1） */
+  recentOnly: boolean
+  sortBy: 'title' | 'updated_at_desc' | 'updated_at_asc' | 'domain'
+  page: number
+}
+
+export interface UseFilterResult {
+  filters: FilterState
+  setQuery: (q: string) => void
+  toggleFilter: (key: ArrayFilterKey, value: string) => void
+  toggleRecentOnly: () => void
+  clearFilters: () => void
+  setSortBy: (sort: FilterState['sortBy']) => void
+  setPage: (page: number) => void
+  filteredCases: Case[]
+  /** 「新着記事」を押したときに表示される件数（他の絞り込みも反映する） */
+  recentCount: number
+  paginatedCases: Case[]
+  totalPages: number
+  filterOptions: Record<string, string[]>
+}
+
 function parseFiltersFromParams(params: URLSearchParams): FilterState {
   const filters: FilterState = {
     query: params.get('q') ?? '',
@@ -44,6 +55,7 @@ function parseFiltersFromParams(params: URLSearchParams): FilterState {
     usecase_category: [],
     technology_category: [],
     review_status: [],
+    recentOnly: params.get('recent') === '1',
     sortBy: 'updated_at_desc',
     page: parseInt(params.get('page') ?? '1', 10),
   }
@@ -74,6 +86,10 @@ function filtersToParams(filters: FilterState): URLSearchParams {
     if (filters[key].length > 0) {
       params.set(key, filters[key].join(','))
     }
+  }
+
+  if (filters.recentOnly) {
+    params.set('recent', '1')
   }
 
   if (filters.sortBy !== 'updated_at_desc') {
@@ -134,7 +150,14 @@ function matchesArrayFilter(value: string, filterValues: string[]): boolean {
   return filterValues.includes(value)
 }
 
-function applyFilters(cases: Case[], filters: FilterState): Case[] {
+/** updated_at が、今日から7日前の0時（閲覧者の現地時間）以降かどうか */
+function isRecent(updatedAt: string, now: Date): boolean {
+  const threshold = new Date(now.getFullYear(), now.getMonth(), now.getDate() - RECENT_DAYS)
+  // データには Z と +09:00 の表記が混ざるため、文字列ではなく時刻で比べる
+  return Date.parse(updatedAt) >= threshold.getTime()
+}
+
+function applyFilters(cases: Case[], filters: FilterState, now: Date = new Date()): Case[] {
   return cases.filter((c) => {
     if (!matchesQuery(c, filters.query)) return false
     if (!matchesArrayFilter(c.region ?? '', filters.region)) return false
@@ -142,6 +165,7 @@ function applyFilters(cases: Case[], filters: FilterState): Case[] {
     if (filters.usecase_category.length > 0 && !c.usecase_category.some(cat => filters.usecase_category.includes(cat))) return false
     if (filters.technology_category.length > 0 && !(c.technology_category ?? []).some(tech => filters.technology_category.includes(tech))) return false
     if (!matchesArrayFilter(c.review_status ?? '', filters.review_status)) return false
+    if (filters.recentOnly && !isRecent(c.updated_at, now)) return false
     return true
   })
 }
@@ -177,6 +201,11 @@ export function useFilter(cases: Case[]): UseFilterResult {
     return applySorting(filtered, filters.sortBy)
   }, [cases, filters])
 
+  const recentCount = useMemo(
+    () => applyFilters(cases, { ...filters, recentOnly: true }).length,
+    [cases, filters],
+  )
+
   const updateParams = useCallback(
     (newFilters: FilterState) => {
       setSearchParams(filtersToParams(newFilters), { replace: true })
@@ -193,14 +222,18 @@ export function useFilter(cases: Case[]): UseFilterResult {
   )
 
   const toggleFilter = useCallback(
-    (key: keyof Omit<FilterState, 'query' | 'sortBy' | 'page'>, value: string) => {
-      const current = filters[key] as string[]
+    (key: ArrayFilterKey, value: string) => {
+      const current = filters[key]
       const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
       const newFilters = { ...filters, [key]: next, page: 1 }
       updateParams(newFilters)
     },
     [filters, updateParams],
   )
+
+  const toggleRecentOnly = useCallback(() => {
+    updateParams({ ...filters, recentOnly: !filters.recentOnly, page: 1 })
+  }, [filters, updateParams])
 
   const clearFilters = useCallback(() => {
     const newFilters: FilterState = {
@@ -210,6 +243,7 @@ export function useFilter(cases: Case[]): UseFilterResult {
       usecase_category: [],
       technology_category: [],
       review_status: [],
+      recentOnly: false,
       sortBy: 'updated_at_desc',
       page: 1,
     }
@@ -243,10 +277,12 @@ export function useFilter(cases: Case[]): UseFilterResult {
     filters,
     setQuery,
     toggleFilter,
+    toggleRecentOnly,
     clearFilters,
     setSortBy,
     setPage,
     filteredCases,
+    recentCount,
     paginatedCases,
     totalPages,
     filterOptions,
@@ -254,4 +290,4 @@ export function useFilter(cases: Case[]): UseFilterResult {
 }
 
 // Pure functions exported for testing without router dependency
-export { parseFiltersFromParams, filtersToParams, collectFilterOptions, applyFilters, applySorting }
+export { parseFiltersFromParams, filtersToParams, collectFilterOptions, applyFilters, applySorting, isRecent }
